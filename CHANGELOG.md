@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.0.3 · 2026-11-29
+
+- **卖家精灵换 MCP v2**（v1 `https://mcp.sellersprite.com/mcp` 2026-12-08 下线；v2 `https://mcp.sellersprite.com/v2/mcp`，同一把 key）。v2 的工具名、入参、出参都变了：
+  - `workbench/ss_pull.py`：先 `initialize` 拿会话再 `tools/call`，按 SSE 解返回；详情 `asin_detail`（`asins` + `includeFields`），评论 `asin_review_list`（`sort=DATE_DESC`、`offset` 翻页、一页 `--limit` 条，默认 100 = 上限，原来一页 20 条）；评论日期 `yyyy-MM-dd` 换成北京时间 0 点的毫秒（= v1 存的 `t`，去重照旧对得上），`verified` 取 `purchased`，不留 `author`；扣费按返回体 `billing.chargedUnits` 记（`--json` 多了 `units`，data.json 的 `pulled.units` 累加），报错和空结果不扣；带出评论采集状态 `collectionStatus`（还没采 / 正在采会提示）；没有星级或日期的评论不并入（`skipped` 记条数）；参数错误不再重试；配置里还是 v1 地址时自动改连 v2 并提示改配置；读配置的正则认行尾注释（照 `agent/mcp.example.yaml` 原样抄的配置以前读不到 key）。
+  - `skill/SKILL.md`：拉数据一步改成 v2 工具名和参数（`asin_detail` / `asin_review_list`，用户要更全的评论才用 `asin_review_list_extended`），写明 Claude Code 和 Hermes 里工具名的前缀、`collectionStatus` 怎么处理、调用后报 `billing.chargedUnits`。
+  - `agent/mcp.example.yaml` 换 v2 地址；`DEPLOY.md` 第 5 步的检查改认 `asin_review_list`；`scripts/doctor.sh` 发现还是 v1 地址时报 ⚠️；周跑「一页 20 条」的说明改成「一页 100 条」。
+  - `tests/test_ss_pull.py` 换成 v2 返回的桩（SSE 外形、billing、报错、空结果 / 采集状态、缺星级），9 条。
+  SellerSprite MCP moves to v2 (v1 shuts down on 2026-12-08; same key). `ss_pull.py` now does the v2 session handshake, parses SSE, calls `asin_detail` / `asin_review_list` (offset paging, 100 per page), turns `yyyy-MM-dd` review dates into the same Beijing-midnight timestamps v1 stored so dedupe still matches, counts cost from `billing.chargedUnits`, reports the review collection status, skips rows without a star or date and no longer retries parameter errors. SKILL.md, the MCP config sample, DEPLOY step 5 and doctor are updated; the ss_pull tests use v2-shaped stubs.
+
 ## v2.0.2 · 2026-11-11
 
 - `skill/project.py`：重投时原样带上别名 data.json 里的 `offsite` / `alexa` 块。此前每次投影都会把站外 VOC 的分析结果冲掉，工作台「站外 VOC」页变空。

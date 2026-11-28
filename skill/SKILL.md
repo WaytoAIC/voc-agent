@@ -38,11 +38,12 @@ description: VOC Agent。给一个亚马逊 ASIN，拉评论、读懂、出一�
 
 ## 一、分析一个新产品（用户给了 ASIN）
 
-1. **先说一句要做什么**：「拉 <ASIN> 的详情和评论，约 N 次卖家精灵调用」。评论每页 20 条；超过 10 页先问用户。
-2. **拉数据**（美国站，除非用户说别的站；需要已接好卖家精灵 MCP）：
-   - `mcp__sellersprite-mcp__asin_detail` 拿品牌、标题、价格、评分、评分数、类目排名、父 ASIN、款式、上架日期、主图。
-   - `mcp__sellersprite-mcp__review` 逐页拉（`size: 20`，`returnFields: title,content,date,star,skus,vine,verified,likes`），直到拉完。
-3. **打标签：跑脚本，不手打**。先把原料写进 `voc-reports/<ASIN>/data.json`（`product`、`pulled`、`stars`、`reviews` 里每条的 `star / t / sku / vine / verified / title / en`；原话一字不改，不保留买家名字；款式照评论里的 `skus` 写进 `sku`，没有就留空，下钻要靠它，不要猜），然后：
+1. **先说一句要做什么**：「拉 <ASIN> 的详情和评论，约 N 次卖家精灵调用」。评论一次最多拉 100 条；估计超过 10 次先问用户。
+2. **拉数据**（美国站，除非用户说别的站；需要已接好卖家精灵 MCP v2，地址 `https://mcp.sellersprite.com/v2/mcp`）。下面写的是工具本名，你看到的名字带客户端前缀：Claude Code 里是 `mcp__sellersprite-mcp__asin_detail`，Hermes 里是 `mcp__sellersprite__asin_detail`（中间是你配置的服务名）。
+   - `asin_detail`：`asins: ["<ASIN>"]`（一次最多 20 个），`includeFields: ["asin","title","brand","price","rating","reviewCount","bsr","bsrLabel","subcategories","seller","parentAsin","availableDate","imageUrl","zoomImageUrl","variationList"]`，拿品牌、标题、价格、评分、评分数（`reviewCount`）、类目排名（`subcategories` 第一个，没有就用 `bsrLabel` + `bsr`）、父 ASIN（`parentAsin`）、款式（`variationList`）、上架日期、主图。不传 `includeFields` 只回默认字段，可能缺主图和子类目排名。
+   - `asin_review_list`：`sort: "DATE_DESC"`、`limit: 100`，`offset` 从 0 起每次加 100，直到某次返回不足 100 条（`offset` 最大 5000）。评论按父体算；每条有 `date`（`yyyy-MM-dd`）、`star`、`title`、`content`、`purchased`、`vine`、`skus`、`author`。看返回的 `collectionStatus`：`NOT_COLLECTED` / `FETCHING` 是卖家精灵还没采完，先告诉用户、过一阵再拉；`PARTIAL` / `STALE` 照用，报告里写明评论不全 / 不新。用户明确要更全的评论时才用 `asin_review_list_extended`（一次最多 500 条，可能要等 2 分钟左右）。
+   - 每次调用后看返回体的 `billing.chargedUnits`（报错和空结果不扣），把实耗告诉用户。
+3. **打标签：跑脚本，不手打**。先把原料写进 `voc-reports/<ASIN>/data.json`（`product`、`pulled`、`stars`、`reviews` 里每条的 `star / t / sku / vine / verified / title / en`：`t` = 评论日期换成北京时间当天 0 点的 Unix 毫秒，`verified` 取 `purchased`，`en` 用 `content`（没有就用 `title`）；没有星级的评论不写；原话一字不改，不保留买家名字（`author` 不写）；款式照评论里的 `skus` 写进 `sku`，没有就留空，下钻要靠它，不要猜），然后：
    `python3 <skill>/tag.py voc-reports/<ASIN>/data.json`
    - 它分批把评论交给模型，写每条的 `zh` 和 `tags`，**只收 `voc.config.json` 里 `tags.neg` / `tags.pos` 的一级词**（别名自动换成一级词，词表外的词不写进 tags），逐条校验、坏的重打；覆盖率低于验收线会对空标签的评论自动补跑一轮；默认只处理还没打过标的评论（`--all` 全部重打）。
    - 送测（`vine: true`）的它不碰，也不进分析。泛泛的夸 / 骂打「总体满意」/「总体不满」。
@@ -144,7 +145,7 @@ Alexa for Shopping（原 Rufus）是亚马逊商品页上的 AI 导购。向它�
 - 群消息草稿**不自动发**：人在工作台设置页「本周群消息草稿」改好点「发到群」才发。你不要替人发。
 - 演示数据（data.json `demo: true`）不拉、不写飞书；还没分析过的 ASIN 不拉（先按第一部分分析一遍）。
 - 口径在 `voc.config.json` 的 `weekly` 段；定时由 Hermes cron 跑同一条命令（`hermes cron list`，见 DEPLOY 第 9.5 步）。
-- 要花钱的只有拉评论（每个 ASIN 1 次详情 + 1–3 页评论）；用户问本周花了多少，读 `runs.jsonl` 最后一行的 `calls`。
+- 要花钱的只有拉评论（每个 ASIN 1 次详情 + 通常 1 页评论，一页 100 条；报错和空结果不扣）；用户问本周花了多少，读 `runs.jsonl` 最后一行的 `calls`（成功调用次数，是实际扣费的上限）。
 - 先看流程通不通：`--dry-run`（不调卖家精灵、不调模型、不写飞书）。
 
 ## 五·七、项目时间线与资产库（用户说「这个项目做到哪了」「做了什么」「资产库」时）

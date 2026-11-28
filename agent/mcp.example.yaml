@@ -2,7 +2,8 @@
 # <...> 换成你自己的 key；key 只放本机，不要提交到任何仓库。
 mcp_servers:
   sellersprite:                     # 卖家精灵：评论原文、商品详情、竞品（必需，现场分析靠它拉评论）
-    url: https://mcp.sellersprite.com/mcp
+    # v2 地址；旧的 https://mcp.sellersprite.com/mcp（v1）2026-12-08 下线，key 不用换
+    url: https://mcp.sellersprite.com/v2/mcp
     headers:
       secret-key: <你的卖家精灵 MCP key>
     connect_timeout: 120   # 卖家精灵握手偶尔很慢

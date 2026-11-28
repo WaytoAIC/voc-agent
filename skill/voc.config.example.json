@@ -381,7 +381,7 @@
   "demo": true
  },
  "weekly": {
-  "_说明": "每周运转 weekly.py 的口径：pages = 每个 ASIN 最多翻几页（一页 20 条，按日期倒序，碰到已有评论就停）；detail = 顺手刷新详情（评分 / 评分数 / 价格，每个 ASIN 多 1 次调用）；competitors = 竞品也拉；feishu = 新评论 / 新事件写进「VOC 事件明细」；readback_write = 到期行动卡的 AI 判断写回飞书（false 只打印）；export = 重建离线导出版；schedule = Hermes 定时（cron 语法，本机时区，周一 09:00）；commit = 每次运转完把数据 / 看板 / 行动卡 / 时间线 / 周报 commit 进仓（只 add 这些路径）；commit_sign = 自动 commit 的落款（sops 宪法七个之一，定时跑的是 Hermes）。",
+  "_说明": "每周运转 weekly.py 的口径：pages = 每个 ASIN 最多翻几页（一页 100 条，按日期倒序，碰到已有评论就停）；detail = 顺手刷新详情（评分 / 评分数 / 价格，每个 ASIN 多 1 次调用）；competitors = 竞品也拉；feishu = 新评论 / 新事件写进「VOC 事件明细」；readback_write = 到期行动卡的 AI 判断写回飞书（false 只打印）；export = 重建离线导出版；schedule = Hermes 定时（cron 语法，本机时区，周一 09:00）；commit = 每次运转完把数据 / 看板 / 行动卡 / 时间线 / 周报 commit 进仓（只 add 这些路径）；commit_sign = 自动 commit 的落款（sops 宪法七个之一，定时跑的是 Hermes）。",
   "schedule": "0 9 * * 1",
   "pages": 3,
   "detail": true,

@@ -129,7 +129,7 @@ cp <仓库目录>/skill/voc.config.example.json <仓库目录>/voc.config.json
 hermes -p voc mcp test sellersprite
 ```
 
-能列出工具（里面有 `review`、`asin_detail`）就是通了。卖家精灵偶尔很慢（单次 15–25 秒，握手可能超过 60 秒）或报 500，超时就把 `connect_timeout` 调到 120 再试，或者稍后再试；分析时 Agent 也会自动改用 `workbench/ss_pull.py` 直连。
+能列出工具（里面有 `asin_review_list`、`asin_detail`）就是通了；列出的是 `review` 这类旧名字说明还连着 v1 地址（2026-12-08 下线），把 `url` 改成 `https://mcp.sellersprite.com/v2/mcp`，key 不用换。卖家精灵偶尔很慢（单次 15–25 秒，握手可能超过 60 秒）或报 500，超时就把 `connect_timeout` 调到 120 再试，或者稍后再试；分析时 Agent 也会自动改用 `workbench/ss_pull.py` 直连。
 
 ## 第 6 步：启动 Hermes 网关（常驻）
 
@@ -264,7 +264,7 @@ python3 skill/weekly.py               # 真跑
 ```
 
 - 结果写 `voc-reports/runs.jsonl`（工作台设置页「运行记录」读它），完整日志在 `voc-reports/_runs/`。
-- 口径在 `voc.config.json` 的 `weekly` 段：每个 ASIN 最多翻几页（默认 3，一页 20 条）、要不要刷新详情、竞品拉不拉、写不写飞书、到期判断写不写回（默认只打印）、要不要重建离线版、运转完要不要自动 commit（`commit`，默认开）和落款（`commit_sign`）。
+- 口径在 `voc.config.json` 的 `weekly` 段：每个 ASIN 最多翻几页（默认 3，一页 100 条）、要不要刷新详情、竞品拉不拉、写不写飞书、到期判断写不写回（默认只打印）、要不要重建离线版、运转完要不要自动 commit（`commit`，默认开）和落款（`commit_sign`）。
 - 第 7 步「留痕」：重算 `voc-reports/timeline.json`（工作台 设置 → 资产库：功能价值卡 + 项目时间线，手动重算 `python3 skill/timeline.py`），写 `voc-reports/_history/周报-<日期>.md`，只 add 这次改动的数据 / 报告 / 看板 / 行动卡 / 时间线 / 周报并 commit（落款 `weekly.commit_sign`，环境变量 `VOC_COMMIT_SIGN` 可改）；不在 git 仓里自动跳过，`--no-commit` 也能跳过。仓库的 git log 从此就是项目的运转史。看板按运行日锚定「最新完整周」（`--as-of` / `VOC_AS_OF` 可改），评论少的产品看「近 12 个月」和「累计」。
 - 工作台常驻（macOS）：第 7 步的 `workbench/voc up`；`workbench/voc status` 看工作台 / Hermes / 定时三样在不在，`workbench/voc weekly` 立刻跑一次每周运转。
 - 打标模型通道照第 7.5 步设环境变量；没设就走本机 Hermes 网关。

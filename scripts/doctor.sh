@@ -23,6 +23,7 @@ if [ -f "$PD/SOUL.md" ] && grep -q "{{" "$PD/SOUL.md"; then fail "SOUL.md 里还
 has_key "$PD/.env" API_SERVER_KEY && pass "profile 的 API_SERVER_KEY 已设" || fail "profile 没设 API_SERVER_KEY" "在 $PD/.env 里加 API_SERVER_KEY=<随机串>"
 has_key "$HOME/.hermes/.env" API_SERVER_KEY && pass "网关 API 已开（~/.hermes/.env）" || fail "网关 API 没开" "在 ~/.hermes/.env 里加 API_SERVER_KEY=<随机串> 和 API_SERVER_HOST=127.0.0.1"
 grep -q "sellersprite" "$PD/config.yaml" 2>/dev/null && pass "卖家精灵 MCP 已配置" || fail "没配卖家精灵 MCP" "把 agent/mcp.example.yaml 合并进 $PD/config.yaml"
+grep -Eq '^[[:space:]]*url:.*mcp[.]sellersprite[.]com/mcp' "$PD/config.yaml" 2>/dev/null && warn "卖家精灵 MCP 还是 v1 地址（2026-12-08 下线）：把 $PD/config.yaml 里的 url 改成 https://mcp.sellersprite.com/v2/mcp，key 不用换"
 
 echo "== 口径文件"
 if [ -f "$REPO/voc.config.json" ]; then
