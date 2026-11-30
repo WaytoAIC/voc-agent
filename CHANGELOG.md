@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.0.4 · 2026-11-30
+
+- **投影改写：长评论不再「三次都不合规」**（`skill/project.py` 的 `paraphrase()`）。一两百词的长评论，模型每次总有几个变体和原话连续 8 词重合被拒；原来每次重试都从头生成，三次都凑不齐 k 个。现在合格的变体跨重试累计，只补差的；重试时追加一句提示，要求不照搬原话。防泄露规则没变（不许含敏感词、不许与原话连续 8 词重合）。
+  Projection paraphrasing no longer fails on long reviews: accepted variants now accumulate across retries instead of starting over, and retries add a hint not to copy the original. Leak rules are unchanged.
+
 ## v2.0.3 · 2026-11-29
 
 - **卖家精灵换 MCP v2**（v1 `https://mcp.sellersprite.com/mcp` 2026-12-08 下线；v2 `https://mcp.sellersprite.com/v2/mcp`，同一把 key）。v2 的工具名、入参、出参都变了：

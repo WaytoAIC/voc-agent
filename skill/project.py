@@ -163,14 +163,16 @@ def paraphrase(ch, r, n, kind="review"):
                 f"Variant (color / pack): {sku or 'unknown'}\nOriginal note:\n{r.get('note') or ''}\n"
                 + (f"Original Chinese gist: {r.get('zh')}\n" if r.get("zh") else "") + f"\nReturn exactly {n} variants.")
     orig = ngrams(r.get("en") or r.get("note") or "")
+    good, seen_text, seen_grams = [], set(), []                          # 合格的变体跨重试累计：长评论一次常只过 5–6 个，从头再来三次都凑不齐
     for attempt in range(3):
-        text, _ = llm.ask(ch, SYSTEM, user, max_tokens=4000, temperature=0.7 if attempt else 0.4)
+        retry = ("\n\nIMPORTANT: earlier variants were rejected for copying the original. Do NOT reuse any run of 5 or more consecutive words "
+                 "from the original text; restructure and reword every sentence.") if attempt else ""
+        text, _ = llm.ask(ch, SYSTEM, user + retry, max_tokens=4000, temperature=0.7 if attempt else 0.4)
         try:
             items = llm.parse_json(text)
         except Exception:
             continue
         items = [x for x in items if isinstance(x, dict) and x.get("en")]
-        good, seen_text, seen_grams = [], set(), []
         for x in items:
             en = en_clean(x.get("en"))
             g = ngrams(en)
