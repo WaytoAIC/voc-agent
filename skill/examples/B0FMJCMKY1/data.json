@@ -6,12 +6,12 @@
   "seller": "seven six home",
   "name": "黄麻楼梯踏板 15 片",
   "title": "15PC Jute Stair Treads for Wooden Steps-Non Slip Peel and Stick Stair Treads Indoor, Adhesive Staircase Step Treads Residue Free, Cat-Friendly & Scratch-Resistant Durable Stair Runner,8\"x30\" Beige",
-  "price": 69.98,
+  "price": 59.99,
   "rating": 4.1,
-  "ratings": 142,
-  "bsr": "Staircase Step Treads 第 63 名",
+  "ratings": 151,
+  "bsr": "Staircase Step Treads 第 61 名",
   "launched": "2025-08-14",
-  "image": "https://m.media-amazon.com/images/I/512F3AAMzSL._SX600_SY600_CR,0,0,600,600_.jpg",
+  "image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/512F3AAMzSL._SX600_SY600_CR,0,0,600,600_.jpg",
   "variants": [
    "1 片",
    "4 片",
@@ -21,35 +21,39 @@
   ]
  },
  "pulled": {
-  "at": "2026-11-09 09:00",
+  "at": "2026-12-14 09:00",
   "source": "卖家精灵",
-  "calls": 9,
-  "total": 43,
-  "vine": 8,
-  "analyzed": 35,
+  "calls": 19,
+  "total": 68,
+  "vine": 17,
+  "analyzed": 51,
   "lastPull": {
-   "at": "2026-11-09 09:00",
+   "at": "2026-12-14 09:00",
    "new": 0,
    "upgraded": 0,
-   "calls": 2,
-   "pages": 1,
-   "stopped": "这一页全是已有评论"
-  }
+   "calls": 1,
+   "units": 1,
+   "pages": 0,
+   "stopped": "拉完",
+   "status": null,
+   "skipped": 0
+  },
+  "units": 10
  },
  "stars": {
-  "3": 3,
-  "5": 27,
-  "4": 6,
-  "1": 6,
-  "2": 1
+  "4": 10,
+  "1": 10,
+  "5": 43,
+  "2": 2,
+  "3": 3
  },
  "summary": "最大的问题是边角翘、粘不住：34 条里有 12 条在说，而且其中 10 条来自 4–5 星好评，用户自己另买胶带补救。买的人主要是家里有狗、怕狗在木楼梯上打滑。",
  "insight": "只看差评会漏掉它：1–2 星的差评原因很分散（伤地板、不能洗、收到二手货各 1 条），真正最多的「粘不住」，10 条藏在 4–5 星里。",
  "problems": [
   {
    "name": "边角翘、粘不住",
-   "count": 13,
-   "hidden": 10,
+   "count": 17,
+   "hidden": 11,
    "stage": "日常使用",
    "owner": "产品 · 供应链",
    "fix": "四角加强背胶，或把随货胶带从一小卷加到够每片四角用；页面和安装卡写明「四角加贴随附胶带」",
@@ -73,7 +77,7 @@
   },
   {
    "name": "背膜难撕",
-   "count": 7,
+   "count": 8,
    "stage": "安装",
    "owner": "产品 · 包装",
    "fix": "背膜改成两段预切口；安装卡写上用户自己摸索出的方法：从中缝往两边撕，或先用美工刀沿边划一圈",
@@ -89,7 +93,7 @@
      "5★ · 15 片"
     ]
    ],
-   "hidden": 5
+   "hidden": 6
   },
   {
    "name": "运输折痕",
@@ -187,7 +191,7 @@
  "praises": [
   {
    "name": "好看，像定制的",
-   "count": 19,
+   "count": 25,
    "use": "主图和标题：「像定制楼梯地毯」",
    "quotes": [
     [
@@ -205,7 +209,7 @@
   },
   {
    "name": "狗不再在楼梯上打滑",
-   "count": 7,
+   "count": 9,
    "use": "主图放狗上下楼的场景，尤其是老年犬",
    "quotes": [
     [
@@ -223,7 +227,7 @@
   },
   {
    "name": "好装",
-   "count": 12,
+   "count": 16,
    "use": "安装视频，配上「30 分钟装完」",
    "quotes": [
     [
@@ -252,7 +256,7 @@
    "pos": [
     [
      "宠物不再打滑",
-     7
+     9
     ],
     [
      "比定制便宜",
@@ -260,9 +264,9 @@
     ]
    ],
    "neg": [],
-   "good": 9,
+   "good": 11,
    "bad": 0,
-   "talked": 9,
+   "talked": 11,
    "score": 100
   },
   {
@@ -270,17 +274,17 @@
    "pos": [
     [
      "好装",
-     12
+     16
     ],
     [
      "尺寸合适",
-     1
+     2
     ]
    ],
    "neg": [
     [
      "背膜难撕",
-     7
+     8
     ],
     [
      "运输折痕",
@@ -293,37 +297,45 @@
     [
      "尺寸偏小",
      1
+    ],
+    [
+     "颜色偏差",
+     1
     ]
    ],
-   "good": 13,
-   "bad": 11,
-   "talked": 21,
-   "score": 10
+   "good": 18,
+   "bad": 13,
+   "talked": 28,
+   "score": 18
   },
   {
    "n": "日常使用",
    "pos": [
     [
      "好看",
-     19
+     25
     ],
     [
      "防滑安心",
-     2
+     3
     ],
     [
      "总体满意",
-     2
+     3
     ],
     [
      "楼梯变安静",
+     1
+    ],
+    [
+     "粘得牢",
      1
     ]
    ],
    "neg": [
     [
      "边角翘、粘不住",
-     13
+     17
     ],
     [
      "不能洗",
@@ -332,11 +344,19 @@
     [
      "难清洁",
      1
+    ],
+    [
+     "仍会打滑",
+     1
+    ],
+    [
+     "脚感硬、没缓冲",
+     1
     ]
    ],
-   "good": 21,
-   "bad": 14,
-   "talked": 27,
+   "good": 29,
+   "bad": 19,
+   "talked": 39,
    "score": 26
   },
   {
@@ -360,20 +380,454 @@
   },
   {
    "n": "再买或拆掉",
-   "pos": [],
+   "pos": [
+    [
+     "能重贴不留胶",
+     1
+    ]
+   ],
    "neg": [
     [
      "伤地板",
      1
     ]
    ],
-   "good": 0,
+   "good": 1,
    "bad": 1,
-   "talked": 1,
-   "score": -100
+   "talked": 2,
+   "score": 0
   }
  ],
  "reviews": [
+  {
+   "star": 4,
+   "t": 1792857600000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": true,
+   "title": "Need secondary adhesive strip to keep corners down",
+   "en": "Beautiful stair treads for our 3rd story staircase. Got these so my dog wouldn’t slip while going up and down the steps. Only complaint is the adhesive sticker is difficult to take off and the edges require gorilla tape to keep them down.",
+   "zh": "为防止狗狗上下楼梯打滑而买，很漂亮，但背膜难撕，边角翘起需要额外用胶带固定。",
+   "tags": [
+    "宠物不再打滑",
+    "好看",
+    "背膜难撕",
+    "边角翘、粘不住"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-044",
+   "diy": [
+    "另加胶带或胶"
+   ],
+   "who": [
+    "养狗"
+   ],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 1,
+   "t": 1781971200000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": true,
+   "title": "Thin and ineffective",
+   "en": "Curl on ends",
+   "zh": "踏板很薄，两端还会翘起来。",
+   "tags": [
+    "脚感硬、没缓冲",
+    "边角翘、粘不住"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-045",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1778342400000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": true,
+   "title": "Great quality",
+   "en": "Great quality",
+   "zh": "夸质量好。",
+   "tags": [
+    "总体满意"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-046",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1777737600000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": true,
+   "title": "Pulling back plastic film suggestion",
+   "en": "Good quality especially if you have pets.  In my video review I suggest using a box cutter to slice along the edges of the film to have an easy plastic film peel off experience.  Adhesion is good.",
+   "zh": "质量好，特别适合养宠物家庭，建议用美工刀划开背膜边缘更好撕，粘性也不错。",
+   "tags": [
+    "粘得牢"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-047",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 1,
+   "t": 1774972800000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": true,
+   "title": "Bad quality",
+   "en": "My stair threads are awful they won’t stay down !!",
+   "zh": "踏板质量差，贴不住、老是翘起来。",
+   "tags": [
+    "边角翘、粘不住"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-048",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 2,
+   "t": 1772467200000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": true,
+   "title": "Color is off",
+   "en": "way more yellow when they arrived",
+   "zh": "收到后颜色比图片偏黄很多。",
+   "tags": [
+    "颜色偏差"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-049",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1771689600000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": true,
+   "title": "Very nice",
+   "en": "Looks beautiful, great quality and easy installation.",
+   "zh": "看着漂亮质量好，安装也容易。",
+   "tags": [
+    "好看",
+    "好装"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-050",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1771516800000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": true,
+   "title": "Highly recommend",
+   "en": "I am so pleased with this product. It came right away, looks great! 20 minutes to install 12 stairs,",
+   "zh": "很满意，发货快，12 级楼梯 20 分钟就装好了。",
+   "tags": [
+    "好看",
+    "好装"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-051",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 1,
+   "t": 1770566400000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": true,
+   "title": "pretty but not durable",
+   "en": "corners lifting up - returning",
+   "zh": "样子好看但不耐用，边角翘起，正在退货。",
+   "tags": [
+    "边角翘、粘不住"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-052",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1765123200000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": false,
+   "title": "Love these",
+   "en": "These are awesome. My elderly dog no longer slips going down our stairs. Super easy to install as well.",
+   "zh": "老狗下楼不再打滑，安装非常简单，很喜欢。",
+   "tags": [
+    "宠物不再打滑",
+    "好装"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-053",
+   "diy": [],
+   "who": [
+    "老狗或大型犬"
+   ],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1764777600000,
+   "sku": "",
+   "vine": false,
+   "verified": false,
+   "title": "My stairs look great",
+   "en": "Love them",
+   "zh": "很喜欢，楼梯好看。",
+   "tags": [
+    "好看"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-054",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1764518400000,
+   "sku": "8\"x30\" · 15",
+   "vine": false,
+   "verified": true,
+   "title": "Safety",
+   "en": "These treads are attractive and amazingly slip resistant. The safety that they offer to our previously slippery bare hardwood steps is unsurpassed.  Great purchase!",
+   "zh": "踏板好看又防滑，让原本很滑的木楼梯安全多了。",
+   "tags": [
+    "好看",
+    "防滑安心"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-055",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 1,
+   "t": 1763827200000,
+   "sku": "8\"x30\" · 4",
+   "vine": false,
+   "verified": false,
+   "title": "Waste money",
+   "en": "Very slippery",
+   "zh": "踩上去非常滑，白花钱。",
+   "tags": [
+    "仍会打滑"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-056",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1763136000000,
+   "sku": "8\"x30\" · 4",
+   "vine": false,
+   "verified": false,
+   "title": "Perfect for basement  stairs",
+   "en": "Fit perfectly on stairs. Item as described.",
+   "zh": "尺寸正好适合楼梯，和描述一致。",
+   "tags": [
+    "尺寸合适"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-057",
+   "diy": [],
+   "who": [],
+   "where": [
+    "地下室或车库楼梯"
+   ],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1757520000000,
+   "sku": "",
+   "vine": false,
+   "verified": false,
+   "title": "Easy",
+   "en": "Love them.  So easy to use and reusable",
+   "zh": "很好用，安装简单还能重复使用。",
+   "tags": [
+    "好装",
+    "能重贴不留胶"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-058",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1749916800000,
+   "sku": "",
+   "vine": true,
+   "verified": false,
+   "title": "Adhesive stair tread coverings.",
+   "en": "These stock well to a bare wood surface and provide some slip resistance as well as removing dirt and grass from shoes. They're functional in that regard, and they look good with the stylish diamond shapes.  So, I got these to go on stairs from our main floor into our garage. The garage is a bare concrete floor and tends to be a dirty space with cut grass clippings and general foot traffic dirt. These stair-tread strips replace a set I installed a few years ago that simply didn't stick too well and started to come loose. These have much better adhesion.",
+   "zh": "",
+   "tags": [],
+   "id": "R-B0FMJCMKY1-059"
+  },
+  {
+   "star": 5,
+   "t": 1749571200000,
+   "sku": "",
+   "vine": true,
+   "verified": false,
+   "title": "These are great for slippery stairs.",
+   "en": "These are so cool! They have a sticky side to stick to the stairs and so far they work great. Makes my stairs going down the basement less slippery safer for my kids. Very easy to use them and get them installed.  The rug material looks like it will last a while even with high traffic area.",
+   "zh": "",
+   "tags": [],
+   "id": "R-B0FMJCMKY1-060"
+  },
+  {
+   "star": 5,
+   "t": 1747238400000,
+   "sku": "",
+   "vine": false,
+   "verified": true,
+   "title": "Like the look.",
+   "en": "Thanks",
+   "zh": "喜欢这个外观。",
+   "tags": [
+    "好看"
+   ],
+   "tagger": "tag.py/glm-5.2@2026-11-30",
+   "id": "R-B0FMJCMKY1-061",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
+  },
+  {
+   "star": 5,
+   "t": 1746288000000,
+   "sku": "",
+   "vine": true,
+   "verified": false,
+   "title": "A Step Above",
+   "en": "I love these washable stair runner rugs because I love anything that's washable. It saves time and money. They stick well, so they're safe and effective. Also, coincidentally they match perfectly. They're thick and good quality. My cat seems to shed everywhere so I'm happy that I don't have to constantly clean dust and pet hair. I simply wash these and I'm done.",
+   "zh": "",
+   "tags": [],
+   "id": "R-B0FMJCMKY1-062"
+  },
+  {
+   "star": 5,
+   "t": 1745596800000,
+   "sku": "",
+   "vine": true,
+   "verified": false,
+   "title": "Fantastic!!!",
+   "en": "These are AMAZING. I love them! We just moved into a new house and the stairs have no carpet and are pretty slippy wood. I just had a newborn, and I also have an elderly one-eyed dog, and none of us are keen on taking a quick trip down the stairs on our bottoms. These will prevent just that!They are thick, very high quality and couldn't be easier to install. They look beautiful- the pattern is both attractive and functional because the texture aids the non-slip factor. The brown color looks lovely! And they stick SO WELL, they aren't doing anywhere and the adhesive isn't thick at all so I would be shocked if these left damage when they are one day removed.These couldn't be better! Excellent value, 10000% recommend!",
+   "zh": "",
+   "tags": [],
+   "id": "R-B0FMJCMKY1-063"
+  },
+  {
+   "star": 5,
+   "t": 1745337600000,
+   "sku": "",
+   "vine": true,
+   "verified": false,
+   "title": "Practical and Stylish Montvoo Stair Treads",
+   "en": "I recently added the Montvoo 15PC Stair-Treads Non Slip to my indoor wooden staircase, and they’ve been a great upgrade. The grey 3D design looks sleek and complements my home’s aesthetic nicely. Each tread offers full coverage, giving the stairs a uniform and polished look. The material feels soft yet sturdy, providing a comfortable surface for both my kids and dog to walk on. The non-slip feature is effective, adding a layer of safety without feeling tacky underfoot. Installation was easy, and the treads have stayed securely in place with daily use. I like that they’re washable and reusable, as they’ve handled light cleaning well so far. The 8\"x30\" size fits my stairs perfectly, with no adjustments needed. They also help reduce noise from footsteps, which is a pleasant surprise. The overall quality feels reliable, and they’ve held up to regular traffic without wear. These stair treads strike a great balance between style and practicality. I’d recommend them to anyone wanting to improve the safety and appearance of their indoor staircase. They’re especially ideal for homes with children or pets.",
+   "zh": "",
+   "tags": [],
+   "id": "R-B0FMJCMKY1-064"
+  },
+  {
+   "star": 4,
+   "t": 1745078400000,
+   "sku": "",
+   "vine": true,
+   "verified": false,
+   "title": "Takes some getting used to",
+   "en": "When I first installed them I wasn't sure they would stay in place because there's hardly any adhesive on the back.After a few trips up and down the stairs, I understood how they work and  now I'm perfectly confident in my safety.As long as you are putting pressure on the step, they grip very firmly. When you want to take them off to clean, they come right up with no residue of any kind.Super easy and quick to install, and for someone like me who usually walks around in my socks, these make my hardwood stairs MUCH safer because my socks won't slip off of a step with these mats on.The material leaves a bit to be desired as it is definitely not made of the best carpet fiber, but with the low price, it works out to being a good value.While these are a bit on the thin side, they fit standard stairs perfectly and do a good job.Recommend",
+   "zh": "",
+   "tags": [],
+   "id": "R-B0FMJCMKY1-065"
+  },
+  {
+   "star": 4,
+   "t": 1744646400000,
+   "sku": "",
+   "vine": true,
+   "verified": false,
+   "title": "Good Stair Treads For Safety",
+   "en": "Some members of my household have walking and balance difficulties due to age and physical disabilities. We worry about their safety when they use the staircase in our home. These MontVoo stair treads are a game changer. It's safer for both the humans and the pets to climb our stairs now. No more slipping on a slick wood surface or worrying about falls. The cat really enjoys using these pads for a soft napping spot, too. He never napped on the bare wood steps, but now we can often find him snoozing on the staircase.These stair treads arrived folded into thirds, so I recommend letting them lay flat to relax for a few days before applying them to your staircase. They were easy to apply--it took more time to clean and prepare my steps than it did to apply the stair rugs. They feel and look like durable carpet. I deducted a star because there has been some minor curling up at the corners on some pieces, which I worry could be a future trip hazard. I think if they were slightly thicker this corner curling would not be an issue.I did not attempt to wash mine yet, but the description claims they are machine washable and reusable. If you have bare or painted wood stairs, I recommend MontVoo stair treads for security and safety.",
+   "zh": "",
+   "tags": [],
+   "id": "R-B0FMJCMKY1-066"
+  },
+  {
+   "star": 5,
+   "t": 1744387200000,
+   "sku": "",
+   "vine": true,
+   "verified": false,
+   "title": "Excellent quality, sturdy stair treads that are incredibly easy to install!",
+   "en": "We have a rather fat, elderly Boston Terrier who has to come up to bed with us every night and I have been looking for stair treads because we got rid of our carpeting and refinished our oak floors. I picked the brown treads (they look best with our floor color) and was very pleased with the ease of installation and sturdiness of the rug texture. Beanie has no trouble gripping the steps with his toenails and gets up them very well. They do come folded up so we unfolded them and put them under some heavy weights for a few days so that they would install flat. Doing that worked fine and they look great and stay down. Definitely pleased with my selection!",
+   "zh": "",
+   "tags": [],
+   "id": "R-B0FMJCMKY1-067"
+  },
+  {
+   "star": 4,
+   "t": 1743609600000,
+   "sku": "",
+   "vine": true,
+   "verified": false,
+   "title": "Good Quality!",
+   "en": "These stair treads are a nice, thick material. It was relatively easy to remove the plastic backing. They came folded in thirds so I was little worried about the creases but after laying them flat for a few days the creases flattened out.  They look great on the stairs and feel secure.  A few of the corners curled up after placement but hoping that flattens as well.",
+   "zh": "",
+   "tags": [],
+   "id": "R-B0FMJCMKY1-068"
+  },
   {
    "star": 3,
    "t": 1789574400000,
@@ -389,7 +843,11 @@
     "背膜难撕"
    ],
    "tagger": "tag.py/glm-5.2@2026-11-07",
-   "id": "R-B0FMJCMKY1-043"
+   "id": "R-B0FMJCMKY1-043",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -406,7 +864,11 @@
     "运输折痕",
     "边角翘、粘不住"
    ],
-   "id": "R-B0FMJCMKY1-001"
+   "id": "R-B0FMJCMKY1-001",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 4,
@@ -421,7 +883,11 @@
     "边角翘、粘不住"
    ],
    "id": "R-B0FMJCMKY1-002",
-   "title": "Nice product"
+   "title": "Nice product",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -437,7 +903,13 @@
     "楼梯变安静",
     "好看"
    ],
-   "id": "R-B0FMJCMKY1-003"
+   "id": "R-B0FMJCMKY1-003",
+   "diy": [],
+   "who": [
+    "老狗或大型犬"
+   ],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 1,
@@ -452,7 +924,11 @@
     "运输折痕"
    ],
    "id": "R-B0FMJCMKY1-004",
-   "title": "Don’t buy, waste of money. Don’t stick on corners & constantly peel up"
+   "title": "Don’t buy, waste of money. Don’t stick on corners & constantly peel up",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -467,7 +943,13 @@
     "边角翘、粘不住"
    ],
    "id": "R-B0FMJCMKY1-005",
-   "title": "Quick fix for rough wooden steps"
+   "title": "Quick fix for rough wooden steps",
+   "diy": [
+    "打钉子或订书钉"
+   ],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -483,7 +965,13 @@
     "好装"
    ],
    "id": "R-B0FMJCMKY1-006",
-   "title": "Easy install with the right tools"
+   "title": "Easy install with the right tools",
+   "diy": [
+    "其他做法"
+   ],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -498,7 +986,11 @@
     "用得住"
    ],
    "id": "R-B0FMJCMKY1-007",
-   "title": "Easy & quick install"
+   "title": "Easy & quick install",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -511,7 +1003,13 @@
    "tags": [
     "边角翘、粘不住"
    ],
-   "id": "R-B0FMJCMKY1-008"
+   "id": "R-B0FMJCMKY1-008",
+   "diy": [
+    "另加胶带或胶"
+   ],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 3,
@@ -525,7 +1023,11 @@
     "尺寸偏小"
    ],
    "id": "R-B0FMJCMKY1-009",
-   "title": "Nice but small"
+   "title": "Nice but small",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 1,
@@ -540,7 +1042,11 @@
     "好装"
    ],
    "id": "R-B0FMJCMKY1-010",
-   "title": "Damaged the floor in a week"
+   "title": "Damaged the floor in a week",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -555,7 +1061,13 @@
     "用得住"
    ],
    "id": "R-B0FMJCMKY1-011",
-   "title": "Works well!"
+   "title": "Works well!",
+   "diy": [],
+   "who": [
+    "老狗或大型犬"
+   ],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -570,7 +1082,11 @@
     "好装"
    ],
    "id": "R-B0FMJCMKY1-012",
-   "title": "Very nice easy to install"
+   "title": "Very nice easy to install",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -586,7 +1102,13 @@
     "好装"
    ],
    "id": "R-B0FMJCMKY1-013",
-   "title": "Helped Our Dog Feel Safe on the Stairs Again"
+   "title": "Helped Our Dog Feel Safe on the Stairs Again",
+   "diy": [],
+   "who": [
+    "养狗"
+   ],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -599,7 +1121,11 @@
    "tags": [
     "好装"
    ],
-   "id": "R-B0FMJCMKY1-014"
+   "id": "R-B0FMJCMKY1-014",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -616,7 +1142,11 @@
     "好装"
    ],
    "id": "R-B0FMJCMKY1-015",
-   "title": "No slips or falls over here"
+   "title": "No slips or falls over here",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -633,7 +1163,11 @@
     "比定制便宜"
    ],
    "id": "R-B0FMJCMKY1-016",
-   "title": "Good but need extra adhesive"
+   "title": "Good but need extra adhesive",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 1,
@@ -646,7 +1180,13 @@
    "tags": [
     "不能洗"
    ],
-   "id": "R-B0FMJCMKY1-017"
+   "id": "R-B0FMJCMKY1-017",
+   "diy": [],
+   "who": [
+    "家有小孩"
+   ],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -661,7 +1201,13 @@
     "运输折痕"
    ],
    "id": "R-B0FMJCMKY1-018",
-   "title": "Great for pets once you get the crease out"
+   "title": "Great for pets once you get the crease out",
+   "diy": [],
+   "who": [
+    "养狗"
+   ],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 1,
@@ -675,7 +1221,11 @@
     "收到二手货"
    ],
    "id": "R-B0FMJCMKY1-019",
-   "title": "Used and yucky"
+   "title": "Used and yucky",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -691,7 +1241,13 @@
     "好看"
    ],
    "id": "R-B0FMJCMKY1-020",
-   "title": "Prevents slips on staircase & pretty"
+   "title": "Prevents slips on staircase & pretty",
+   "diy": [],
+   "who": [
+    "老狗或大型犬"
+   ],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -705,7 +1261,11 @@
     "好看",
     "边角翘、粘不住"
    ],
-   "id": "R-B0FMJCMKY1-021"
+   "id": "R-B0FMJCMKY1-021",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -720,7 +1280,14 @@
     "好看"
    ],
    "id": "R-B0FMJCMKY1-022",
-   "title": "Love these"
+   "title": "Love these",
+   "diy": [
+    "另加胶带或胶",
+    "自己裁剪"
+   ],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -734,7 +1301,11 @@
     "总体满意"
    ],
    "tagger": "tag.py/glm-5.2@2026-11-07",
-   "id": "R-B0FMJCMKY1-023"
+   "id": "R-B0FMJCMKY1-023",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -750,7 +1321,11 @@
     "背膜难撕"
    ],
    "id": "R-B0FMJCMKY1-024",
-   "title": "Nice product."
+   "title": "Nice product.",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 1,
@@ -764,7 +1339,11 @@
     "不耐用、偏薄",
     "好看"
    ],
-   "id": "R-B0FMJCMKY1-025"
+   "id": "R-B0FMJCMKY1-025",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 4,
@@ -780,7 +1359,11 @@
     "防滑安心"
    ],
    "id": "R-B0FMJCMKY1-026",
-   "title": "Look great!"
+   "title": "Look great!",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -796,7 +1379,13 @@
     "背膜难撕"
    ],
    "id": "R-B0FMJCMKY1-027",
-   "title": "Happy skeptic"
+   "title": "Happy skeptic",
+   "diy": [],
+   "who": [
+    "养狗"
+   ],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -809,7 +1398,11 @@
    "tags": [
     "好看"
    ],
-   "id": "R-B0FMJCMKY1-028"
+   "id": "R-B0FMJCMKY1-028",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 4,
@@ -824,7 +1417,15 @@
     "好看"
    ],
    "id": "R-B0FMJCMKY1-029",
-   "title": "Great size"
+   "title": "Great size",
+   "diy": [],
+   "who": [
+    "老狗或大型犬"
+   ],
+   "where": [
+    "其他地方"
+   ],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -838,7 +1439,13 @@
     "尺寸合适"
    ],
    "tagger": "tag.py/glm-5.2@2026-11-07",
-   "id": "R-B0FMJCMKY1-030"
+   "id": "R-B0FMJCMKY1-030",
+   "diy": [],
+   "who": [],
+   "where": [
+    "地下室或车库楼梯"
+   ],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 4,
@@ -853,7 +1460,11 @@
     "边角翘、粘不住"
    ],
    "id": "R-B0FMJCMKY1-031",
-   "title": "Easy install"
+   "title": "Easy install",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 1,
@@ -953,7 +1564,11 @@
     "好看"
    ],
    "id": "R-B0FMJCMKY1-039",
-   "title": "Serves its purpose. Non slipped sticks ."
+   "title": "Serves its purpose. Non slipped sticks .",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -967,7 +1582,11 @@
     "总体满意"
    ],
    "tagger": "tag.py/glm-5.2@2026-11-07",
-   "id": "R-B0FMJCMKY1-040"
+   "id": "R-B0FMJCMKY1-040",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 2,
@@ -975,14 +1594,19 @@
    "sku": "",
    "vine": false,
    "verified": true,
-   "en": "Quality is not good, thin. You have to fight to get the plastic off the back and then the product is supposed to be self stick, what a joke, it is not sticky at all. Not safe to use without buying carpet tape.",
+   "en": "These looked like a good deal online.. Quality is not good, thin and it is supposed to be self stick. Oh , no.. you have to fight to get the plastic off the back and then the product is supposed to be self stick, what a joke.. it is not sticky at all. Not safe to use with out going out and buying carpet tape to put them on the stairs. Spend a little more money and get a better Quality product. Would not buy again.",
    "zh": "质量不好、偏薄。背面塑料膜要跟它较劲才撕得下来，号称自粘，其实一点都不粘，不另买地毯胶带不安全。",
    "tags": [
     "背膜难撕",
     "边角翘、粘不住",
     "不耐用、偏薄"
    ],
-   "id": "R-B0FMJCMKY1-041"
+   "id": "R-B0FMJCMKY1-041",
+   "title": "Keep Looking!!!!!",
+   "diy": [],
+   "who": [],
+   "where": [],
+   "xtagger": "tag.py/glm-5.2@2026-12-17"
   },
   {
    "star": 5,
@@ -990,10 +1614,11 @@
    "sku": "",
    "vine": true,
    "verified": false,
-   "en": "No issue with adhesive longevity!",
+   "en": "It’s been a while since I received and installed these treads.  I wanted to wait a few months before providing a review because with an item like this, longevity is going to be the most important factor. I can say these treads have stayed in place and have cleaned up just fine over the past three months without issue. I was concerned because the treads I’ve installed in the past on my raised ranch’s wood steps released in mere weeks never mind months. I am always sure to prep the stair tread before placement of the tread “topper” as well. If you’re looking for a topper for your tread this is a fantastic option.",
    "zh": "背胶持久没问题",
    "tags": [],
-   "id": "R-B0FMJCMKY1-042"
+   "id": "R-B0FMJCMKY1-042",
+   "title": "No issue with adhesive longevity!"
   }
  ],
  "tagsNeg": [
@@ -1005,7 +1630,10 @@
   "不能洗",
   "伤地板",
   "收到二手货",
-  "难清洁"
+  "难清洁",
+  "仍会打滑",
+  "脚感硬、没缓冲",
+  "颜色偏差"
  ],
  "tagsPos": [
   "好看",
@@ -1016,7 +1644,9 @@
   "用得住",
   "楼梯变安静",
   "尺寸合适",
-  "总体满意"
+  "总体满意",
+  "粘得牢",
+  "能重贴不留胶"
  ],
  "stages": [
   "为什么买",
@@ -1044,137 +1674,196 @@
   "伤地板": "再买或拆掉",
   "尺寸合适": "收货安装",
   "总体满意": "日常使用",
-  "难清洁": "日常使用"
+  "难清洁": "日常使用",
+  "仍会打滑": "日常使用",
+  "粘得牢": "日常使用",
+  "能重贴不留胶": "再买或拆掉",
+  "脚感硬、没缓冲": "日常使用",
+  "颜色偏差": "收货安装"
  },
  "calc": {
   "check": {
-   "read": 43,
-   "vine": 8,
-   "analyzed": 35,
+   "read": 68,
+   "vine": 17,
+   "analyzed": 51,
    "untagged": 0,
    "unknownTags": [],
    "notInVocab": [],
    "noStage": [],
    "badOwner": [],
-   "countFixed": [
-    "边角翘、粘不住：12 → 13",
-    "背膜难撕：6 → 7"
-   ],
+   "countFixed": [],
    "taggedPct": 100.0
   },
   "pareto": {
-   "mentions": 30,
+   "mentions": 38,
    "rows": [
     {
      "name": "边角翘、粘不住",
-     "count": 13,
-     "ofReviews": 37.1,
-     "ofComplaints": 43.3,
-     "cum": 43.3,
-     "avgStar": 4.08,
-     "lowStar": 23.1,
-     "priority": 8.6,
+     "count": 17,
+     "ofReviews": 33.3,
+     "ofComplaints": 44.7,
+     "cum": 44.7,
+     "avgStar": 3.53,
+     "lowStar": 35.3,
+     "priority": 11.8,
+     "hiCount": 11,
+     "opportunity": 21.6,
      "core": true
     },
     {
      "name": "背膜难撕",
-     "count": 7,
-     "ofReviews": 20.0,
-     "ofComplaints": 23.3,
-     "cum": 66.7,
-     "avgStar": 4.29,
-     "lowStar": 28.6,
-     "priority": 5.7,
+     "count": 8,
+     "ofReviews": 15.7,
+     "ofComplaints": 21.1,
+     "cum": 65.8,
+     "avgStar": 4.25,
+     "lowStar": 25.0,
+     "priority": 3.9,
+     "hiCount": 6,
+     "opportunity": 11.8,
      "core": true
     },
     {
      "name": "运输折痕",
      "count": 3,
-     "ofReviews": 8.6,
-     "ofComplaints": 10.0,
-     "cum": 76.7,
+     "ofReviews": 5.9,
+     "ofComplaints": 7.9,
+     "cum": 73.7,
      "avgStar": 3.67,
      "lowStar": 33.3,
-     "priority": 2.9,
+     "priority": 2.0,
+     "hiCount": 2,
+     "opportunity": 3.9,
      "core": true
     },
     {
      "name": "不耐用、偏薄",
      "count": 2,
-     "ofReviews": 5.7,
-     "ofComplaints": 6.7,
-     "cum": 83.3,
+     "ofReviews": 3.9,
+     "ofComplaints": 5.3,
+     "cum": 78.9,
      "avgStar": 1.5,
      "lowStar": 100.0,
-     "priority": 5.7,
+     "priority": 3.9,
+     "hiCount": 0,
+     "opportunity": 0.0,
      "core": true
     },
     {
      "name": "尺寸偏小",
      "count": 1,
-     "ofReviews": 2.9,
-     "ofComplaints": 3.3,
-     "cum": 86.7,
+     "ofReviews": 2.0,
+     "ofComplaints": 2.6,
+     "cum": 81.6,
      "avgStar": 3.0,
      "lowStar": 100.0,
-     "priority": 2.9,
-     "core": false
+     "priority": 2.0,
+     "hiCount": 0,
+     "opportunity": 0.0,
+     "core": true
     },
     {
      "name": "不能洗",
      "count": 1,
-     "ofReviews": 2.9,
-     "ofComplaints": 3.3,
-     "cum": 90.0,
+     "ofReviews": 2.0,
+     "ofComplaints": 2.6,
+     "cum": 84.2,
      "avgStar": 1.0,
      "lowStar": 100.0,
-     "priority": 2.9,
+     "priority": 2.0,
+     "hiCount": 0,
+     "opportunity": 0.0,
      "core": false
     },
     {
      "name": "伤地板",
      "count": 1,
-     "ofReviews": 2.9,
-     "ofComplaints": 3.3,
-     "cum": 93.3,
+     "ofReviews": 2.0,
+     "ofComplaints": 2.6,
+     "cum": 86.8,
      "avgStar": 1.0,
      "lowStar": 100.0,
-     "priority": 2.9,
+     "priority": 2.0,
+     "hiCount": 0,
+     "opportunity": 0.0,
      "core": false
     },
     {
      "name": "收到二手货",
      "count": 1,
-     "ofReviews": 2.9,
-     "ofComplaints": 3.3,
-     "cum": 96.7,
+     "ofReviews": 2.0,
+     "ofComplaints": 2.6,
+     "cum": 89.5,
      "avgStar": 1.0,
      "lowStar": 100.0,
-     "priority": 2.9,
+     "priority": 2.0,
+     "hiCount": 0,
+     "opportunity": 0.0,
      "core": false
     },
     {
      "name": "难清洁",
      "count": 1,
-     "ofReviews": 2.9,
-     "ofComplaints": 3.3,
-     "cum": 100.0,
+     "ofReviews": 2.0,
+     "ofComplaints": 2.6,
+     "cum": 92.1,
      "avgStar": 3.0,
      "lowStar": 100.0,
-     "priority": 2.9,
+     "priority": 2.0,
+     "hiCount": 0,
+     "opportunity": 0.0,
+     "core": false
+    },
+    {
+     "name": "仍会打滑",
+     "count": 1,
+     "ofReviews": 2.0,
+     "ofComplaints": 2.6,
+     "cum": 94.7,
+     "avgStar": 1.0,
+     "lowStar": 100.0,
+     "priority": 2.0,
+     "hiCount": 0,
+     "opportunity": 0.0,
+     "core": false
+    },
+    {
+     "name": "脚感硬、没缓冲",
+     "count": 1,
+     "ofReviews": 2.0,
+     "ofComplaints": 2.6,
+     "cum": 97.4,
+     "avgStar": 1.0,
+     "lowStar": 100.0,
+     "priority": 2.0,
+     "hiCount": 0,
+     "opportunity": 0.0,
+     "core": false
+    },
+    {
+     "name": "颜色偏差",
+     "count": 1,
+     "ofReviews": 2.0,
+     "ofComplaints": 2.6,
+     "cum": 100.0,
+     "avgStar": 2.0,
+     "lowStar": 100.0,
+     "priority": 2.0,
+     "hiCount": 0,
+     "opportunity": 0.0,
      "core": false
     }
    ],
-   "coreCount": 4,
-   "coreShare": 83.3,
-   "avgStarAll": 4.11
+   "coreCount": 5,
+   "coreShare": 81.6,
+   "avgStarAll": 4.0
   },
   "drill": {
    "skus": [
     {
      "sku": "15 片",
      "n": 22,
-     "share": 62.9,
+     "share": 43.1,
      "avgStar": 4.14,
      "negShare": 22.7,
      "top": [
@@ -1192,9 +1881,44 @@
      "small": false
     },
     {
+     "sku": "8\"x30\" · 15",
+     "n": 12,
+     "share": 23.5,
+     "avgStar": 3.5,
+     "negShare": 41.7,
+     "top": [
+      {
+       "name": "边角翘、粘不住",
+       "count": 5,
+       "share": 41.7
+      },
+      {
+       "name": "背膜难撕",
+       "count": 2,
+       "share": 16.7
+      }
+     ],
+     "small": false
+    },
+    {
+     "sku": "8\"x30\" · 4",
+     "n": 2,
+     "share": 3.9,
+     "avgStar": 3.0,
+     "negShare": 50.0,
+     "top": [
+      {
+       "name": "仍会打滑",
+       "count": 1,
+       "share": 50.0
+      }
+     ],
+     "small": true
+    },
+    {
      "sku": "4 片",
      "n": 2,
-     "share": 5.7,
+     "share": 3.9,
      "avgStar": 5.0,
      "negShare": 0.0,
      "top": [
@@ -1209,7 +1933,7 @@
     {
      "sku": "7 片",
      "n": 2,
-     "share": 5.7,
+     "share": 3.9,
      "avgStar": 4.5,
      "negShare": 0.0,
      "top": [
@@ -1229,7 +1953,7 @@
     {
      "sku": "31×31 落地垫",
      "n": 2,
-     "share": 5.7,
+     "share": 3.9,
      "avgStar": 2.5,
      "negShare": 50.0,
      "top": [
@@ -1242,29 +1966,9 @@
      "small": true
     },
     {
-     "sku": "8\"x30\" · 15",
-     "n": 1,
-     "share": 2.9,
-     "avgStar": 3.0,
-     "negShare": 100.0,
-     "top": [
-      {
-       "name": "边角翘、粘不住",
-       "count": 1,
-       "share": 100.0
-      },
-      {
-       "name": "背膜难撕",
-       "count": 1,
-       "share": 100.0
-      }
-     ],
-     "small": true
-    },
-    {
      "sku": "1 片",
      "n": 1,
-     "share": 2.9,
+     "share": 2.0,
      "avgStar": 5.0,
      "negShare": 0.0,
      "top": [],
@@ -1272,20 +1976,20 @@
     },
     {
      "sku": "款式未标",
-     "n": 5,
-     "share": 14.3,
-     "avgStar": 4.2,
-     "negShare": 20.0,
+     "n": 8,
+     "share": 15.7,
+     "avgStar": 4.5,
+     "negShare": 12.5,
      "top": [
       {
        "name": "边角翘、粘不住",
        "count": 2,
-       "share": 40.0
+       "share": 25.0
       },
       {
        "name": "背膜难撕",
        "count": 1,
-       "share": 20.0
+       "share": 12.5
       }
      ],
      "small": false
@@ -1298,93 +2002,120 @@
      "count": 3,
      "total": 3,
      "skuShare": 13.6,
-     "allShare": 8.6,
-     "lift": 1.6
+     "allShare": 5.9,
+     "lift": 2.3
     }
    ],
-   "unlabeled": 5
+   "unlabeled": 8
   },
   "priority": [
    {
     "rank": 1,
     "name": "边角翘、粘不住",
-    "count": 13,
-    "ofReviews": 37.1,
-    "lowStar": 23.1,
-    "avgStar": 4.08,
-    "priority": 8.6
+    "count": 17,
+    "ofReviews": 33.3,
+    "lowStar": 35.3,
+    "avgStar": 3.53,
+    "priority": 11.8
    },
    {
     "rank": 2,
     "name": "背膜难撕",
-    "count": 7,
-    "ofReviews": 20.0,
-    "lowStar": 28.6,
-    "avgStar": 4.29,
-    "priority": 5.7
+    "count": 8,
+    "ofReviews": 15.7,
+    "lowStar": 25.0,
+    "avgStar": 4.25,
+    "priority": 3.9
    },
    {
     "rank": 3,
     "name": "不耐用、偏薄",
     "count": 2,
-    "ofReviews": 5.7,
+    "ofReviews": 3.9,
     "lowStar": 100.0,
     "avgStar": 1.5,
-    "priority": 5.7
+    "priority": 3.9
    },
    {
     "rank": 4,
     "name": "运输折痕",
     "count": 3,
-    "ofReviews": 8.6,
+    "ofReviews": 5.9,
     "lowStar": 33.3,
     "avgStar": 3.67,
-    "priority": 2.9
+    "priority": 2.0
    },
    {
     "rank": 5,
     "name": "尺寸偏小",
     "count": 1,
-    "ofReviews": 2.9,
+    "ofReviews": 2.0,
     "lowStar": 100.0,
     "avgStar": 3.0,
-    "priority": 2.9
+    "priority": 2.0
    },
    {
     "rank": 6,
     "name": "不能洗",
     "count": 1,
-    "ofReviews": 2.9,
+    "ofReviews": 2.0,
     "lowStar": 100.0,
     "avgStar": 1.0,
-    "priority": 2.9
+    "priority": 2.0
    },
    {
     "rank": 7,
     "name": "伤地板",
     "count": 1,
-    "ofReviews": 2.9,
+    "ofReviews": 2.0,
     "lowStar": 100.0,
     "avgStar": 1.0,
-    "priority": 2.9
+    "priority": 2.0
    },
    {
     "rank": 8,
     "name": "收到二手货",
     "count": 1,
-    "ofReviews": 2.9,
+    "ofReviews": 2.0,
     "lowStar": 100.0,
     "avgStar": 1.0,
-    "priority": 2.9
+    "priority": 2.0
    },
    {
     "rank": 9,
     "name": "难清洁",
     "count": 1,
-    "ofReviews": 2.9,
+    "ofReviews": 2.0,
     "lowStar": 100.0,
     "avgStar": 3.0,
-    "priority": 2.9
+    "priority": 2.0
+   },
+   {
+    "rank": 10,
+    "name": "仍会打滑",
+    "count": 1,
+    "ofReviews": 2.0,
+    "lowStar": 100.0,
+    "avgStar": 1.0,
+    "priority": 2.0
+   },
+   {
+    "rank": 11,
+    "name": "脚感硬、没缓冲",
+    "count": 1,
+    "ofReviews": 2.0,
+    "lowStar": 100.0,
+    "avgStar": 1.0,
+    "priority": 2.0
+   },
+   {
+    "rank": 12,
+    "name": "颜色偏差",
+    "count": 1,
+    "ofReviews": 2.0,
+    "lowStar": 100.0,
+    "avgStar": 2.0,
+    "priority": 2.0
    }
   ],
   "monthly": {
@@ -1403,55 +2134,55 @@
     "2026-10"
    ],
    "n": [
-    3,
-    2,
-    1,
-    3,
     5,
-    4,
+    5,
+    1,
+    6,
+    6,
+    5,
+    5,
     3,
-    2,
     0,
     2,
     2,
-    5
+    6
    ],
    "rows": [
     {
      "name": "边角翘、粘不住",
-     "total": 13,
+     "total": 17,
      "hit": [
       1,
       0,
       1,
-      0,
+      1,
       2,
-      2,
+      3,
       0,
-      0,
+      1,
       0,
       1,
       1,
-      4
+      5
      ],
      "share": [
-      33.3,
+      20.0,
       0.0,
       100.0,
+      16.7,
+      33.3,
+      60.0,
       0.0,
-      40.0,
-      50.0,
-      0.0,
-      0.0,
+      33.3,
       null,
       50.0,
       50.0,
-      80.0
+      83.3
      ]
     },
     {
      "name": "背膜难撕",
-     "total": 7,
+     "total": 8,
      "hit": [
       0,
       1,
@@ -1464,21 +2195,21 @@
       0,
       0,
       1,
-      1
+      2
      ],
      "share": [
       0.0,
-      50.0,
+      20.0,
       0.0,
-      33.3,
+      16.7,
       0.0,
-      50.0,
+      40.0,
       0.0,
       0.0,
       null,
       0.0,
       50.0,
-      20.0
+      33.3
      ]
     },
     {
@@ -1503,14 +2234,14 @@
       0.0,
       0.0,
       0.0,
-      20.0,
+      16.7,
       0.0,
       0.0,
       0.0,
       null,
       0.0,
       0.0,
-      40.0
+      33.3
      ]
     },
     {
@@ -1534,7 +2265,7 @@
       0.0,
       0.0,
       0.0,
-      33.3,
+      16.7,
       0.0,
       0.0,
       0.0,
@@ -1546,7 +2277,178 @@
      ]
     }
    ],
-   "sparse": 10
+   "sparse": 5
+  },
+  "opportunity": [
+   {
+    "rank": 1,
+    "name": "边角翘、粘不住",
+    "count": 17,
+    "hiCount": 11,
+    "hiShare": 64.7,
+    "opportunity": 21.6,
+    "priority": 11.8
+   },
+   {
+    "rank": 2,
+    "name": "背膜难撕",
+    "count": 8,
+    "hiCount": 6,
+    "hiShare": 75.0,
+    "opportunity": 11.8,
+    "priority": 3.9
+   }
+  ],
+  "diy": {
+   "n": 51,
+   "people": 5,
+   "share": 9.8,
+   "hiShare": 100.0,
+   "rows": [
+    {
+     "name": "另加胶带或胶",
+     "count": 3,
+     "share": 5.9,
+     "cost": "另花钱",
+     "avgStar": 4.67,
+     "hiShare": 100.0,
+     "top": [
+      {
+       "name": "边角翘、粘不住",
+       "count": 3
+      },
+      {
+       "name": "背膜难撕",
+       "count": 1
+      }
+     ],
+     "act": true
+    },
+    {
+     "name": "打钉子或订书钉",
+     "count": 1,
+     "share": 2.0,
+     "cost": "伤楼梯",
+     "avgStar": 5.0,
+     "hiShare": 100.0,
+     "top": [
+      {
+       "name": "边角翘、粘不住",
+       "count": 1
+      }
+     ],
+     "act": false
+    },
+    {
+     "name": "自己裁剪",
+     "count": 1,
+     "share": 2.0,
+     "cost": "花时间",
+     "avgStar": 5.0,
+     "hiShare": 100.0,
+     "top": [
+      {
+       "name": "边角翘、粘不住",
+       "count": 1
+      }
+     ],
+     "act": false
+    },
+    {
+     "name": "其他做法",
+     "count": 1,
+     "share": 2.0,
+     "cost": "说不清",
+     "avgStar": 5.0,
+     "hiShare": 100.0,
+     "top": [],
+     "act": false
+    }
+   ]
+  },
+  "segments": {
+   "who": {
+    "n": 51,
+    "said": 10,
+    "saidShare": 19.6,
+    "avgStarAll": 4.0,
+    "negShareAll": 25.5,
+    "rows": [
+     {
+      "name": "老狗或大型犬",
+      "n": 5,
+      "share": 9.8,
+      "avgStar": 4.8,
+      "negShare": 0.0,
+      "top": [],
+      "small": true
+     },
+     {
+      "name": "养狗",
+      "n": 4,
+      "share": 7.8,
+      "avgStar": 4.75,
+      "negShare": 0.0,
+      "top": [
+       {
+        "name": "背膜难撕",
+        "count": 2,
+        "share": 50.0
+       },
+       {
+        "name": "边角翘、粘不住",
+        "count": 1,
+        "share": 25.0
+       }
+      ],
+      "small": true
+     },
+     {
+      "name": "家有小孩",
+      "n": 1,
+      "share": 2.0,
+      "avgStar": 1.0,
+      "negShare": 100.0,
+      "top": [
+       {
+        "name": "不能洗",
+        "count": 1,
+        "share": 100.0
+       }
+      ],
+      "small": true
+     }
+    ],
+    "hot": []
+   },
+   "where": {
+    "n": 51,
+    "said": 3,
+    "saidShare": 5.9,
+    "avgStarAll": 4.0,
+    "negShareAll": 25.5,
+    "rows": [
+     {
+      "name": "地下室或车库楼梯",
+      "n": 2,
+      "share": 3.9,
+      "avgStar": 5.0,
+      "negShare": 0.0,
+      "top": [],
+      "small": true
+     },
+     {
+      "name": "其他地方",
+      "n": 1,
+      "share": 2.0,
+      "avgStar": 4.0,
+      "negShare": 0.0,
+      "top": [],
+      "small": true
+     }
+    ],
+    "hot": []
+   }
   },
   "alexa": {
    "n": 24,
@@ -1559,56 +2461,74 @@
    "rows": [
     {
      "tag": "边角翘、粘不住",
-     "reviews": 13,
-     "ofReviews": 37.1,
+     "reviews": 17,
+     "ofReviews": 33.3,
      "alexa": 18
     },
     {
      "tag": "背膜难撕",
-     "reviews": 7,
-     "ofReviews": 20.0,
+     "reviews": 8,
+     "ofReviews": 15.7,
      "alexa": 8
     },
     {
      "tag": "运输折痕",
      "reviews": 3,
-     "ofReviews": 8.6,
+     "ofReviews": 5.9,
      "alexa": 11
     },
     {
      "tag": "不耐用、偏薄",
      "reviews": 2,
-     "ofReviews": 5.7,
+     "ofReviews": 3.9,
      "alexa": 2
     },
     {
      "tag": "尺寸偏小",
      "reviews": 1,
-     "ofReviews": 2.9,
+     "ofReviews": 2.0,
      "alexa": 0
     },
     {
      "tag": "不能洗",
      "reviews": 1,
-     "ofReviews": 2.9,
+     "ofReviews": 2.0,
      "alexa": 5
     },
     {
      "tag": "伤地板",
      "reviews": 1,
-     "ofReviews": 2.9,
+     "ofReviews": 2.0,
      "alexa": 5
     },
     {
      "tag": "收到二手货",
      "reviews": 1,
-     "ofReviews": 2.9,
+     "ofReviews": 2.0,
      "alexa": 4
     },
     {
      "tag": "难清洁",
      "reviews": 1,
-     "ofReviews": 2.9,
+     "ofReviews": 2.0,
+     "alexa": 0
+    },
+    {
+     "tag": "仍会打滑",
+     "reviews": 1,
+     "ofReviews": 2.0,
+     "alexa": 0
+    },
+    {
+     "tag": "脚感硬、没缓冲",
+     "reviews": 1,
+     "ofReviews": 2.0,
+     "alexa": 0
+    },
+    {
+     "tag": "颜色偏差",
+     "reviews": 1,
+     "ofReviews": 2.0,
      "alexa": 0
     }
    ],

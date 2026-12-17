@@ -1,7 +1,7 @@
 {
  "_说明": "VOC工作台 三张表的字段结构（由 base_template.py 从 .base 模板生成，人读；建库请直接导入同目录的 VOC工作台.base）。选项字段的选项来自 voc.config.json，改口径后重新生成。",
  "base": "VOC工作台",
- "generated": "2026-11-10",
+ "generated": "2026-12-17",
  "import": "lark-cli drive +import --file VOC工作台.base --type bitable --name VOC工作台",
  "tables": [
   {
@@ -231,6 +231,44 @@
       "其他 Agent"
      ],
      "description": "这一行是谁写进来的：我们的 VOC Agent、人工，还是别的 Agent"
+    },
+    {
+     "name": "谁在买",
+     "type": "MultiSelect",
+     "primary": false,
+     "options": [
+      "养狗",
+      "老狗或大型犬",
+      "养猫",
+      "家有老人",
+      "家有小孩",
+      "租房"
+     ],
+     "description": "AI 写"
+    },
+    {
+     "name": "买家自己补救",
+     "type": "MultiSelect",
+     "primary": false,
+     "options": [
+      "另加胶带或胶",
+      "打钉子或订书钉",
+      "自己裁剪",
+      "加热或重物压平",
+      "其他做法"
+     ],
+     "description": "AI 写"
+    },
+    {
+     "name": "用在哪",
+     "type": "MultiSelect",
+     "primary": false,
+     "options": [
+      "地下室或车库楼梯",
+      "室外或门廊",
+      "其他地方"
+     ],
+     "description": "AI 写"
     }
    ]
   },

@@ -118,6 +118,9 @@ After installing, restart your agent and say: **"Analyze B0FMJCMKY1"**.
 |---|---|---|
 | 一句话结论 + 反直觉发现 | 主题归类 + 夸还是骂 | 用户最在意什么；有没有藏在好评里的问题 |
 | 先改哪几件 | 帕累托（二八）+ 优先级分 | 几个问题占了八成抱怨；谁最伤评分（提到占比 × 低星占比） |
+| 好评里的「但是」 | 机会分 | 给了 4–5 星还在说的问题：大家都在忍，谁先解决谁多一个卖点 |
+| 买家自己在补救 | 凑合榜 | 买家另外加了胶带、自己裁剪……才用得上的，有多少人、代价是什么 |
+| 谁在买、用在哪 | 人群 / 场景 × 问题 | 哪类人最不满意，哪个问题集中在哪类人身上 |
 | 按月看 | 同一套标签按月重跑 | 问题在变多还是变少 |
 | 最该改的 / 用户最喜欢的 | 主题归类 | 每个问题该谁改、怎么改；好评怎么用到主图和五点 |
 | 按款式看 | 下钻（父体 → 款式） | 问题是全线的，还是集中在某个颜色、规格 |
@@ -172,7 +175,7 @@ voc.config.json        # 唯一口径文件（从 skill/voc.config.example.json 
 skill/
 ├── SKILL.md          # Agent 的工作说明
 ├── voc.config.example.json / voccfg.py   # 口径样例 + 加载器（analyze / dashboard / offsite / serve 都读它）
-├── analyze.py        # 算数：体检、二八、优先级分、按月看、款式下钻、旅程满意度、竞品对比、Alexa 对照
+├── analyze.py        # 算数：体检、二八、优先级分、机会分、凑合榜、人群 × 问题、按月看、款式下钻、旅程满意度、竞品对比、Alexa 对照
 ├── import_reviews.py # 零付费入口：评论 CSV → data.json 骨架（不用任何 key）；data.schema.json 是字段说明
 ├── tag.py            # 打标签：分批调模型、只收词表词、校验、不达线补跑、增量；eval 用金标集（examples/golden.json）量一致率
 ├── import_events.py  # 退货 / 换货 / 买家消息：后台导出表 → data.json 的 events（原因码翻中文、去重、订单号不存）；tag.py --events 读备注

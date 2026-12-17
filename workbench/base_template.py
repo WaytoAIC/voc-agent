@@ -59,8 +59,10 @@ def vocab_options(cfg):
     owners = list(cfg["owners"]["list"])
     acts = cfg.get("actions") or {}
     off = offsite_cfg(cfg)
+    X = voccfg.extras(cfg)
     return {
-        "events": {"阶段": list(cfg["stages"]["order"]), "问题分类": neg + pos, "该谁改": owners},
+        "events": {"阶段": list(cfg["stages"]["order"]), "问题分类": neg + pos, "该谁改": owners,
+                   "买家自己补救": X["diy"], "谁在买": X["who"], "用在哪": X["where"]},
         "actions": {"问题类别": neg, "归属部门": owners, "状态": list(acts.get("status") or []), "AI判断": list(acts.get("judgement") or [])},
         "reddit": {"抱怨": neg, "好评": pos, "人群": list(off.get("persona") or []), "替代方案": list(off.get("alt") or [])},
     }

@@ -1,5 +1,5 @@
 {
- "_说明": "打标金标集（50 条，2026-11-07 从已人工复核过的竞品打标里按星级分层抽样）。golden 是「标准答案」：人可以改；改词表后也要同步改这里。eval 用它衡量模型 + 提示词 + 词表的一致性，不是衡量某一次分析。",
+ "_说明": "打标金标集（50 条，2026-11-07 从已人工复核过的竞品打标里按星级分层抽样）。golden 是「标准答案」：人可以改；改词表后也要同步改这里。eval 用它衡量模型 + 提示词 + 词表的一致性，不是衡量某一次分析。 2026-12-17 起每条多三个字段的标准答案：diy（凑合做法）/ who（人群）/ where（场景），由 AI 按 voc.config.json 的规则逐条读原文标的，待人工抽查；只是打算做、建议别人做、说的是上一款产品，都不算凑合。",
  "built": "2026-11-07",
  "source": [
   "B0FMJCMKY1",
@@ -18,7 +18,10 @@
    "golden": [
     "边角翘、粘不住",
     "不耐用、偏薄"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B07ZNXYCB6",
@@ -28,7 +31,10 @@
    "en": "Does not stick on stairs as they move and have no adhesive to them.. Waste of money…",
    "golden": [
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B07ZNXYCB6",
@@ -39,7 +45,12 @@
    "golden": [
     "边角翘、粘不住",
     "新货不如旧货"
-   ]
+   ],
+   "diy": [
+    "另加胶带或胶"
+   ],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B07ZNXYCB6",
@@ -50,7 +61,10 @@
    "golden": [
     "洗后掉粘",
     "新货不如旧货"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B07ZNXYCB6",
@@ -61,7 +75,10 @@
    "golden": [
     "粘得牢",
     "好看"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B07ZNXYCB6",
@@ -71,7 +88,10 @@
    "en": "I put these on less than a month ago. I would return them, but the window has closed. The edges started peeling up; we kept putting them back down but now they won't stick at all. Waste of money and time.",
    "golden": [
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B07ZNXYCB6",
@@ -83,7 +103,10 @@
     "好装",
     "好看",
     "看着廉价"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B07ZNXYCB6",
@@ -95,6 +118,13 @@
     "运输折痕",
     "看着廉价",
     "背膜好撕"
+   ],
+   "diy": [
+    "加热或重物压平"
+   ],
+   "who": [],
+   "where": [
+    "地下室或车库楼梯"
    ]
   },
   {
@@ -107,7 +137,10 @@
     "运输折痕",
     "边角翘、粘不住",
     "防滑安心"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -118,7 +151,10 @@
    "golden": [
     "偏贵",
     "好看"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -130,7 +166,10 @@
     "好装",
     "好看",
     "楼梯变安静"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -141,7 +180,10 @@
    "golden": [
     "不耐用、偏薄",
     "好看"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -154,7 +196,10 @@
     "脚感软",
     "好装",
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -165,7 +210,12 @@
    "golden": [
     "不耐用、偏薄",
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [
+    "打钉子或订书钉"
+   ],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -176,7 +226,10 @@
    "golden": [
     "运输折痕",
     "背膜难撕"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -188,6 +241,11 @@
     "好看",
     "边角翘、粘不住",
     "用得住"
+   ],
+   "diy": [],
+   "who": [],
+   "where": [
+    "地下室或车库楼梯"
    ]
   },
   {
@@ -198,7 +256,10 @@
    "en": "They are very nice and perfect…UNTIL you wash them. They just don’t stick as well after being washed. Maybe use a shampooer to clean them. Because once you pull them up, they will never stick as good again.",
    "golden": [
     "洗后掉粘"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -210,7 +271,10 @@
     "边角翘、粘不住",
     "好看",
     "脚感软"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -221,7 +285,10 @@
    "golden": [
     "颜色偏差",
     "不耐用、偏薄"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -233,7 +300,10 @@
     "防滑安心",
     "能重贴不留胶",
     "颜色偏差"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -243,7 +313,10 @@
    "en": "They claim washable. Washed and now all corners look like this. Love the product but don't recommend based on what they look like now.",
    "golden": [
     "洗后掉粘"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -256,6 +329,13 @@
     "防滑安心",
     "脚感软",
     "楼梯变安静"
+   ],
+   "diy": [],
+   "who": [
+    "养狗"
+   ],
+   "where": [
+    "地下室或车库楼梯"
    ]
   },
   {
@@ -266,7 +346,10 @@
    "en": "Nice material. They fit good and carpet is soft.would I definitely buy again.",
    "golden": [
     "脚感软"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -276,7 +359,12 @@
    "en": "Unfortunately these did not stick well and corners easily lift. Not safe for my 90 yr old mother. Will have to search for a higher quality tread.",
    "golden": [
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [
+    "家有老人"
+   ],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -287,7 +375,10 @@
    "golden": [
     "脚感软",
     "防滑安心"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B09M7WWTFP",
@@ -297,7 +388,10 @@
    "en": "These say that you can wash them, but you cannot as they become deformed and looked terrible. I followed the cleaning instructions but they’re no longer usable. Do not recommend.",
    "golden": [
     "洗后掉粘"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0CG1FS73G",
@@ -308,7 +402,12 @@
    "golden": [
     "防滑安心",
     "好装"
-   ]
+   ],
+   "diy": [],
+   "who": [
+    "老狗或大型犬"
+   ],
+   "where": []
   },
   {
    "asin": "B0CG1FS73G",
@@ -319,7 +418,12 @@
    "golden": [
     "宠物不再打滑",
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [
+    "老狗或大型犬"
+   ],
+   "where": []
   },
   {
    "asin": "B0CG1FS73G",
@@ -330,7 +434,12 @@
    "golden": [
     "不耐用、偏薄",
     "好看"
-   ]
+   ],
+   "diy": [],
+   "who": [
+    "养狗"
+   ],
+   "where": []
   },
   {
    "asin": "B0CG1FS73G",
@@ -342,7 +451,10 @@
     "背膜难撕",
     "好看",
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0CG1FS73G",
@@ -354,7 +466,12 @@
     "好装",
     "宠物不再打滑",
     "防滑安心"
-   ]
+   ],
+   "diy": [],
+   "who": [
+    "老狗或大型犬"
+   ],
+   "where": []
   },
   {
    "asin": "B0CG1FS73G",
@@ -365,7 +482,12 @@
    "golden": [
     "好看",
     "宠物不再打滑"
-   ]
+   ],
+   "diy": [],
+   "who": [
+    "养狗"
+   ],
+   "where": []
   },
   {
    "asin": "B0CG1FS73G",
@@ -376,7 +498,12 @@
    "golden": [
     "背膜难撕",
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [
+    "另加胶带或胶"
+   ],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0CG1FS73G",
@@ -388,7 +515,10 @@
     "缺件、有瑕疵",
     "边缘磨损、起毛",
     "好看"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0CG1FS73G",
@@ -401,7 +531,12 @@
     "尺寸偏小",
     "背膜难撕",
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [
+    "养狗"
+   ],
+   "where": []
   },
   {
    "asin": "B0CG1FS73G",
@@ -413,7 +548,12 @@
     "宠物不再打滑",
     "好装",
     "性价比高"
-   ]
+   ],
+   "diy": [],
+   "who": [
+    "老狗或大型犬"
+   ],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -426,7 +566,10 @@
     "楼梯变安静",
     "脚感软",
     "难清洁"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -436,7 +579,10 @@
    "en": "Look to be what we were looking for. Haven’t put them down yet, need to deep clean stairs.",
    "golden": [
     "脚感软"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -446,7 +592,10 @@
    "en": "The product doesn’t  grip the stairs more of a trip hazard!",
    "golden": [
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -457,7 +606,10 @@
    "golden": [
     "好装",
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -467,7 +619,10 @@
    "en": "They're nice but intend to roll up",
    "golden": [
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -477,7 +632,10 @@
    "en": "These carpet treads are nice but definitely show why they were so cheap. The carpet is low quality. Just put them on my stairs, we'll see how long they hold up",
    "golden": [
     "看着廉价"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -487,7 +645,10 @@
    "en": "Starting to come apart after just a few months. Would not recommend.",
    "golden": [
     "不耐用、偏薄"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -498,7 +659,10 @@
    "golden": [
     "运输折痕",
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -509,7 +673,10 @@
    "golden": [
     "不耐用、偏薄",
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -519,7 +686,10 @@
    "en": "Does not stick well at all",
    "golden": [
     "边角翘、粘不住"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FD3LVCL8",
@@ -531,7 +701,10 @@
     "好看",
     "边角翘、粘不住",
     "运输折痕"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FMJCMKY1",
@@ -542,7 +715,10 @@
    "golden": [
     "伤地板",
     "好装"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   },
   {
    "asin": "B0FMJCMKY1",
@@ -552,7 +728,12 @@
    "en": "These look very nice but they are NOT washable. So, with kids and pets, this product is not the best product.",
    "golden": [
     "不能洗"
-   ]
+   ],
+   "diy": [],
+   "who": [
+    "家有小孩"
+   ],
+   "where": []
   },
   {
    "asin": "B0FMJCMKY1",
@@ -564,7 +745,10 @@
     "背膜难撕",
     "边角翘、粘不住",
     "不耐用、偏薄"
-   ]
+   ],
+   "diy": [],
+   "who": [],
+   "where": []
   }
  ]
 }

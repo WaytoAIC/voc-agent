@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.1.0 · 2026-12-17
+
+- **产品页总览多三块**：
+  - **好评里的「但是」**（机会分 = 4–5 星评论里提到这个问题的条数 ÷ 全部评论数）。原来的优先级分只看低星，给了好评还在说的问题会被压成零；现在两张榜分开排。
+  - **买家自己在补救**（凑合榜）：另加胶带、自己裁剪、打钉子……多少人、代价、为了解决哪个问题。
+  - **谁在买、用在哪**：人群 / 场景 × 问题，标出集中在某类人身上的问题。
+- `skill/tag.py`：评论多三个字段 `diy` / `who` / `where`，词表在 `voc.config.json` 的 `diy` / `segments`。单独一次模型调用（和打标签混在一起会拉低标签一致率）。新评论自动读，**老数据补一次 `--extra`**，不动已有 `zh` / `tags`。`eval` 多报三个一致率，线在 `acceptance.eval_extra_pct`；金标 50 条补了这三个字段的答案（AI 标，待人工抽查）。
+- `skill/analyze.py`：`calc.opportunity` / `calc.diy` / `calc.segments`。投影数据的条数门槛按真实样本量（条数 ÷ k）判断。
+- `skill/events_to_feishu.py`：评论行多写「买家自己补救 / 谁在买 / 用在哪」三列。`--add-columns` 给老表建列，`--backfill` 给旧行回填；老表没有这三列时照常写其他列，不报错。一键建库模板同步加了三列。
+- **升级**：把 `skill/voc.config.example.json` 里的 `diy`、`segments`、`thresholds.opportunity / diy / segment_hot`、`acceptance.eval_extra_pct` 抄进自己的 `voc.config.json`，词按自己的品类改；不抄也能跑，只是没有后两块。
+  The product page gains three panels: complaints inside 4–5★ reviews (opportunity score), workarounds buyers made themselves, and who buys / where it is used crossed with complaints. Reviews get three new fields (`diy`, `who`, `where`) read in a separate model call; run `tag.py --extra` once for existing data. The Feishu events table gets three matching columns (`--add-columns`, `--backfill`). To upgrade, copy the new `diy` / `segments` / threshold blocks from the example config; without them everything else still works.
+
 ## v2.0.6 · 2026-12-17
 
 - `workbench/ss_pull.py` 不写 `--pages` 时最多拉 200 条评论（原来默认 10 页，v2.0.3 起一页 100 条，等于 1000 条；卖家精灵按每 20 条 1 单位计费后会扣到 50 单位）。`agent/SOUL.md` 里直连兜底那条命令同步改成 `--pages 2`，写明最多扣多少。已经装好的 Agent 把自己 `SOUL.md` 里的 `--pages 10` 改成 `--pages 2`。
