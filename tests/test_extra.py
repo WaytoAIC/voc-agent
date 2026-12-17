@@ -128,12 +128,13 @@ class ExtraFieldsTest(unittest.TestCase):
 
     def test_validate_extra(self):
         code = ("import sys, json; sys.argv=['tag.py','x']; sys.path.insert(0, %r); import tag;"
-                "ok, bad, _ = tag.validate_extra([{'i':0,'diy':['另买胶带','瞎编'],'who':['狗'],'where':['门廊','室外']},{'i':1,'diy':[],'who':[]},'x'], [0,1,2]);"
+                "ok, bad, _ = tag.validate_extra([{'i':0,'diy':['另买胶带','瞎编'],'who':['狗'],'where':['门廊','室外']},{'i':1,'diy':[],'who':[]},{'i':3,'diy':[],'who':[],'where':'门廊'},'x'], [0,1,2,3]);"
                 "print(json.dumps({'ok':ok,'bad':bad}, ensure_ascii=False))") % str(T.SKILL)
         r = T.run([T.PY, "-c", code], env=self.env, cwd=self.tmp)
         self.assertEqual(r.returncode, 0, r.stderr)
         out = json.loads(r.stdout)
-        self.assertEqual(out["ok"], {"0": {"diy": ["另加胶带或胶"], "who": ["养狗"], "where": ["室外或门廊"]}})
+        self.assertEqual(out["ok"], {"0": {"diy": ["另加胶带或胶"], "who": ["养狗"], "where": ["室外或门廊"]},
+                                      "3": {"diy": [], "who": [], "where": ["室外或门廊"]}})          # 单个值写成字符串也收
         self.assertEqual(out["bad"], [1, 2])                                                      # 缺字段 / 没回 → 重打
 
     def test_main_prompt_untouched(self):

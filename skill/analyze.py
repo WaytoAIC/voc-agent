@@ -164,7 +164,7 @@ def extra_done(U):
 
 
 def diy(d, U):
-    """凑合榜。分母 = 补过字段的评论数。"""
+    """凑合榜。分母 = 补过字段的评论数。词表最后一项是兜底（其他做法），说不出具体做什么，不建议起草行动。"""
     X = extra_done(U)
     if not X:
         return None
@@ -181,7 +181,7 @@ def diy(d, U):
         rows.append({"name": name, "count": len(hit), "share": share, "cost": voccfg.diy_cost(CFG, name), "avgStar": avg_star(hit),
                      "hiShare": pct(sum(1 for r in hit if r["star"] >= 4), len(hit)),
                      "top": [{"name": t, "count": c} for t, c in top if c][:2],
-                     "act": len(hit) / K >= th.get("min_count", 3) and share >= th.get("min_pct", 1)})
+                     "act": name != voccfg.extras(CFG)["diy"][-1] and len(hit) / K >= th.get("min_count", 3) and share >= th.get("min_pct", 1)})
     rows.sort(key=lambda r: -r["count"])
     anyone = [r for r in X if r.get("diy")]
     return {"n": n, "people": len(anyone), "share": pct(len(anyone), n), "hiShare": pct(sum(1 for r in anyone if r["star"] >= 4), len(anyone)), "rows": rows}

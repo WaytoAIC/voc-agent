@@ -245,7 +245,7 @@ def validate_extra(items, want):
     by_i = {it["i"]: it for it in (items if isinstance(items, list) else []) if isinstance(it, dict) and isinstance(it.get("i"), int)}
     for i in want:
         it = by_i.get(i)
-        if not it or any(not isinstance(it.get(f), list) for f in voccfg.EXTRA_FIELDS):
+        if not it or any(not isinstance(it.get(f), (list, str)) for f in voccfg.EXTRA_FIELDS):      # 只有一个值时模型偶尔写成字符串，也收
             bad.append(i)
             continue
         ok[i] = {f: voccfg.extra(CFG, f, it[f], 1 if f == "where" else 2) for f in voccfg.EXTRA_FIELDS}

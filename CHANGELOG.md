@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.1.1 · 2026-12-17
+
+- `skill/tag.py`：读 `diy` / `who` / `where` 时，模型偶尔把单个值写成字符串而不是数组，原来会反复重打、最后漏掉，现在照收。
+- `skill/analyze.py`：凑合榜里兜底的「其他做法」（词表最后一项）不再建议起草行动，它说不出具体做什么。
+  `tag.py` accepts a bare string for the three new fields; the catch-all workaround no longer suggests an action.
+
 ## v2.1.0 · 2026-12-17
 
 - **产品页总览多三块**：
