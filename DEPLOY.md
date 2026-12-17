@@ -264,7 +264,7 @@ python3 skill/weekly.py               # 真跑
 ```
 
 - 结果写 `voc-reports/runs.jsonl`（工作台设置页「运行记录」读它），完整日志在 `voc-reports/_runs/`。
-- 口径在 `voc.config.json` 的 `weekly` 段：每个 ASIN 最多翻几页（默认 3，一页 100 条）、要不要刷新详情、竞品拉不拉、写不写飞书、到期判断写不写回（默认只打印）、要不要重建离线版、运转完要不要自动 commit（`commit`，默认开）和落款（`commit_sign`）。
+- 口径在 `voc.config.json` 的 `weekly` 段：每个 ASIN 最多拉几个 100 条（默认 3；增量 20 条一页翻、整页已有就停，每 20 条扣 1 单位）、要不要刷新详情、竞品拉不拉、写不写飞书、到期判断写不写回（默认只打印）、要不要重建离线版、运转完要不要自动 commit（`commit`，默认开）和落款（`commit_sign`）。
 - 第 7 步「留痕」：重算 `voc-reports/timeline.json`（工作台 设置 → 资产库：功能价值卡 + 项目时间线，手动重算 `python3 skill/timeline.py`），写 `voc-reports/_history/周报-<日期>.md`，只 add 这次改动的数据 / 报告 / 看板 / 行动卡 / 时间线 / 周报并 commit（落款 `weekly.commit_sign`，环境变量 `VOC_COMMIT_SIGN` 可改）；不在 git 仓里自动跳过，`--no-commit` 也能跳过。仓库的 git log 从此就是项目的运转史。看板按运行日锚定「最新完整周」（`--as-of` / `VOC_AS_OF` 可改），评论少的产品看「近 12 个月」和「累计」。
 - 工作台常驻（macOS）：第 7 步的 `workbench/voc up`；`workbench/voc status` 看工作台 / Hermes / 定时三样在不在，`workbench/voc weekly` 立刻跑一次每周运转。
 - 打标模型通道照第 7.5 步设环境变量；没设就走本机 Hermes 网关。

@@ -4,22 +4,25 @@
 - 直连卖家精灵 MCP v2：地址和 key 读 Hermes voc 配置的 mcp_servers.sellersprite（key 不打印）；配置里还是 v1 地址
   https://mcp.sellersprite.com/mcp（2026-12-08 下线）时自动改连 https://mcp.sellersprite.com/v2/mcp，key 不用换。
   先 initialize 拿会话再 tools/call，返回按 SSE 解
-- 两个工具：asin_detail（详情，asins 只传这一个）；asin_review_list（评论，按日期倒序，一页 --limit 条，默认 100 = 上限，offset 翻页）
-- 每次调用最多试 3 次：网络错误 / 5xx / 限流 / 卖家精灵标了可重试的才重试，参数错误不重试；
-  扣费以返回体 billing.chargedUnits 为准（报错和空结果不扣）
+- 两个工具：asin_detail（详情，asins 只传这一个）；asin_review_list（评论，page / size 翻页，sortField=DATE + sortOrder=DESC 按日期倒序——不写排序它默认按点赞数排）
+- 扣费以返回体 billing.chargedUnits 为准：评论按返回条数每 20 条 1 单位、向上取整，报错和空结果不扣。所以 --new-only 默认一页 20 条（碰到整页已有就停，通常 1 单位），
+  全量默认一页 100 条（单价一样、调用少）；--limit 可改（1–100）
+- 每次调用最多试 3 次：网络错误 / 5xx / 限流 / 卖家精灵标了可重试的才重试，参数错误不重试；直连时约三成请求会回 404「会话找不到」，
+  原样重发就好，不算失败、不扣费（最多重发 6 次，其间重新握手一次）
+- 评论是实时抓取：卖家精灵先回库里现有的、同时在后台抓新的，返回 allStarsDone=false 表示还没抓全——等 VOC_SS_WAIT 秒（默认 30）再查第 1 页，最多 2 次
 - 不带 --merge：结果写 <VOC_DATA_DIR>/<ASIN>/detail.raw.json、reviews-<页>.raw.json（JSON-RPC 原始响应；给 Agent 按 SKILL.md 建 data.json 用），评论不足一页就提前停
 - --merge：拉到的东西直接并进 <VOC_DATA_DIR>/<ASIN>/data.json（没有就按 data.schema.json 建骨架）：
     · 新评论 zh / tags 留空，等 tag.py 打标；已有的评论（同日期 + 星级 + 原话）不重复写；新评论排在最前
     · 旧库里 Agent 手工整理过的评论（原话被压缩 / 截断，没有 title 字段）：同日期 + 同星级、且旧文本的实词一半以上出现在真原话里，就认作同一条，
       顺手把原话换成真原文并补 title（zh / tags / id 不动），pulled.lastPull.upgraded 记条数
     · product（品牌 / 标题 / 价格 / 评分 / 评分数 / 类目排名 / 父体 / 主图）按详情更新，已填的中文 name 不动
-    · pulled.calls / pulled.units 累加，pulled.lastPull 记这次拉了几页、新增几条、采集状态；stars 重算
-    · 没有星级或日期的评论（v2 允许 star 为 null）不并入，lastPull.skipped 记条数
+    · pulled.calls / pulled.units 累加，pulled.lastPull 记这次拉了几页、新增几条、评论抓全没有（allStarsDone）；stars 重算
+    · 没有星级（卖家精灵没解析出来时给 0 或空）或日期的评论不并入，lastPull.skipped 记条数
     · 原始返回留在 <VOC_DATA_DIR>/<ASIN>/_raw/（不进 git）
-- --new-only：卖家精灵按日期倒序分页，一页里全是已有评论就停（周度增量通常 1 页；配合 --pages 设上限）
-- --json：结尾多打一行 JSON {"asin","calls","units","pages","new","upgraded","total","detail","status","skipped","errors"} 给 weekly.py 读
+- --new-only：一页里全是已有评论就停；--pages N 的上限 = N × 100 条（不管一页几条）
+- --json：结尾多打一行 JSON {"asin","calls","units","pages","new","upgraded","total","detail","allStarsDone","skipped","errors"} 给 weekly.py 读
 - 最后打印实际调用次数和扣费单位，算在用户确认的预算里
-- 评论时间 t：v2 给 yyyy-MM-dd，换成北京时间当天 0 点的毫秒（和 v1 存进 data.json 的 t 同一口径，去重才对得上）
+- 评论时间 t：卖家精灵给过 yyyy-MM-dd、带时区的 date-time、毫秒三种写法，都换成北京时间当天 0 点的毫秒（和 v1 存进 data.json 的 t 同一口径，去重才对得上）
 - 环境变量：VOC_DATA_DIR 换数据目录（默认 ./voc-reports）；VOC_SS_STUB=<目录> 用已存的 *.raw.json 代替联网（测试）
 """
 import datetime as dt
@@ -40,20 +43,21 @@ if not ARGS or ARGS[0].startswith("-"):
     sys.exit(__doc__)
 asin = ARGS[0].upper()
 pages = int(ARGS[ARGS.index("--pages") + 1]) if "--pages" in ARGS else 10
-LIMIT = max(1, min(100, int(ARGS[ARGS.index("--limit") + 1]))) if "--limit" in ARGS else 100   # asin_review_list 一次最多 100 条
 MERGE, NEW_ONLY, AS_JSON, NO_DETAIL = "--merge" in ARGS, "--new-only" in ARGS, "--json" in ARGS, "--no-detail" in ARGS
+SIZED = "--limit" in ARGS
+LIMIT = max(1, min(100, int(ARGS[ARGS.index("--limit") + 1]))) if SIZED else (20 if NEW_ONLY else 100)   # 一页几条（上限 100）；每 20 条扣 1 单位
+MAX_PAGES = pages if SIZED else max(1, pages * 100 // LIMIT)        # --pages 按一页 100 条算：增量翻小页，条数上限不变
+WAIT = int(os.environ.get("VOC_SS_WAIT", "30"))                     # 评论没抓全时等几秒再查
+RECHECK = 2                                                         # 没抓全时最多再查几次
 out = ROOT / asin
 raw_dir = out / "_raw" if MERGE else out
 raw_dir.mkdir(parents=True, exist_ok=True)
 
 V1_URL, V2_URL = "https://mcp.sellersprite.com/mcp", "https://mcp.sellersprite.com/v2/mcp"
 PROTOCOL = "2025-03-26"
-MAX_OFFSET = 5000                                                   # asin_review_list 的 offset 上限
 DETAIL_FIELDS = ["asin", "title", "brand", "price", "rating", "reviewCount", "bsr", "bsrLabel", "subcategories",
                  "seller", "parentAsin", "availableDate", "imageUrl", "zoomImageUrl"]   # 不点名只回默认字段，可能缺主图 / 子类目排名
 BJ = dt.timezone(dt.timedelta(hours=8))
-STATUS_HINT = {"NOT_COLLECTED": "卖家精灵还没采过这个父体的评论，过一阵再拉", "FETCHING": "卖家精灵正在采这个父体的评论，过一阵再拉",
-               "PARTIAL": "卖家精灵只采了一部分评论", "STALE": "卖家精灵的评论覆盖日期落后超过 30 天"}
 
 m = re.search(r"sellersprite:[^\n]*\n(?:\s*#[^\n]*\n)*\s+url: (\S+)[^\n]*\n\s+headers:[^\n]*\n\s+secret-key: (\S+)",   # 行尾注释、url 上方的注释行都认
               CFG.read_text(encoding="utf-8") if CFG.exists() else "")
@@ -61,7 +65,7 @@ if not m and not STUB:
     sys.exit("找不到卖家精灵 key：~/.hermes/profiles/voc/config.yaml 的 mcp_servers.sellersprite")
 URL, KEY = (m.group(1).strip("'\""), m.group(2).strip("'\"")) if m else ("", "")
 calls, units, errors, UPG, SKIPPED = 0, 0, [], 0, 0
-SID, RID = None, 0
+SID, OPENED, RID = None, False, 0      # 本机号池不发会话头，所以另记「握过手没有」
 
 
 def say(*a):
@@ -117,14 +121,14 @@ def messages(body):
 
 
 def open_session():
-    global SID, RID
+    global SID, OPENED, RID
     SID = None
     RID += 1
     st, sid, _ = post({"jsonrpc": "2.0", "id": RID, "method": "initialize",
                        "params": {"protocolVersion": PROTOCOL, "capabilities": {}, "clientInfo": {"name": "voc-agent", "version": "2"}}})
     if st != 200:
         raise Fail(f"握手 HTTP {st}", st >= 500 or st == 429)
-    SID = sid
+    SID, OPENED = sid, True
     post({"jsonrpc": "2.0", "method": "notifications/initialized"})
 
 
@@ -159,7 +163,7 @@ def result(msg):
 
 def call(name, args, fname):
     """调一个工具：成功返回数据 dict；不成（或不该重试的报错）记进 errors 返回 None。原始响应存 <raw_dir>/<fname>（STUB 时从 STUB/<fname> 读）。"""
-    global calls, units, SID, RID
+    global calls, units, OPENED, RID
     if STUB:
         f = STUB / fname
         if not f.exists():
@@ -174,16 +178,20 @@ def call(name, args, fname):
             return None
         calls += 1
         return data
-    last = ""
-    for attempt in range(3):
+    last, attempt, lost = "", 0, 0
+    while attempt < 3:
         try:
-            if not SID:
+            if not OPENED:
                 open_session()
             RID += 1
             st, _, body = post({"jsonrpc": "2.0", "id": RID, "method": "tools/call", "params": {"name": name, "arguments": args}})
-            if st == 404:                                              # 会话过期：下一轮重新握手
-                SID = None
-                raise Fail("会话过期（HTTP 404）", True)
+            if st == 404:                                              # 会话找不到：同一会话原样重发就好；第 3 次还不行重新握手
+                lost += 1
+                if lost > 6:
+                    raise Fail("会话一直找不到（HTTP 404 连着 7 次）", False)
+                OPENED = lost % 3 != 0
+                time.sleep(1)
+                continue
             if st != 200:
                 raise Fail(f"HTTP {st}", st >= 500 or st == 429)
             msg = next((x for x in messages(body) if isinstance(x, dict) and ("result" in x or "error" in x)), None)
@@ -204,8 +212,9 @@ def call(name, args, fname):
         except (OSError, ValueError) as e:                            # 网络错误 / 超时 / 返回不是 JSON
             last = f"{type(e).__name__}: {e}"
             say(f"  {fname} 第 {attempt + 1} 次失败：{last}")
-        if attempt < 2:
-            time.sleep(5 * (attempt + 1))
+        attempt += 1
+        if attempt < 3:
+            time.sleep(5 * attempt)
     (raw_dir / (fname + ".error")).write_text(last or "失败", encoding="utf-8")
     errors.append(fname)
     return None
@@ -213,22 +222,34 @@ def call(name, args, fname):
 
 # ---------- 原始返回 → data.json 的字段 ----------
 def day_ms(day):
-    """yyyy-MM-dd → 北京时间当天 0 点的 Unix 毫秒；认不出返回 None。"""
-    try:
-        return int(dt.datetime.strptime(str(day or "")[:10], "%Y-%m-%d").replace(tzinfo=BJ).timestamp() * 1000)
-    except ValueError:
-        return None
+    """评论 / 上架日期 → 北京时间当天 0 点的 Unix 毫秒。认 yyyy-MM-dd、date-time（带时区的先换到北京时间，不带的按写的日期）、毫秒数字；认不出返回 None。"""
+    s = str(day or "").strip()
+    if re.fullmatch(r"\d{12,13}", s):
+        d = dt.datetime.fromtimestamp(int(s) / 1000, BJ)
+    else:
+        iso = re.sub(r"([+-]\d{2})(\d{2})$", r"\1:\2", s.replace("Z", "+00:00"))   # Python 3.9 不认 Z 和 +0000
+        try:
+            d = dt.datetime.fromisoformat(iso)
+        except ValueError:
+            try:
+                d = dt.datetime.strptime(s[:10], "%Y-%m-%d")
+            except ValueError:
+                return None
+        if d.tzinfo:
+            d = d.astimezone(BJ)
+    return int(dt.datetime(d.year, d.month, d.day, tzinfo=BJ).timestamp() * 1000)
 
 
 def to_review(it):
-    """v2 的一条评论 → data.json 的一行（不留 author）；没有星级或日期的返回 None，不并入。"""
+    """卖家精灵的一条评论 → data.json 的一行（不留 author）；没有星级（0 / 空）或日期的返回 None，不并入。"""
     t, star = day_ms(it.get("date")), it.get("star")
     if t is None or star not in (1, 2, 3, 4, 5):
         return None
     sku = " · ".join(re.sub(r"^[A-Za-z ]+:\s*", "", s).strip() for s in (it.get("skus") or []) if s)
     content = re.sub(r"<br\s*/?>", "\n", it.get("content") or "").strip()
     title = (it.get("title") or "").strip()
-    return {"star": int(star), "t": t, "sku": sku, "vine": bool(it.get("vine")), "verified": bool(it.get("purchased")),
+    verified = it.get("verified") if it.get("verified") is not None else it.get("purchased")      # 11 月底叫 purchased，12 月起叫 verified
+    return {"star": int(star), "t": t, "sku": sku, "vine": bool(it.get("vine")), "verified": bool(verified),
             "title": title, "en": content or title, "zh": "", "tags": []}
 
 
@@ -334,7 +355,7 @@ def merge(detail, items):
     d["pulled"] = {**old, "at": now, "source": "卖家精灵", "calls": int(old.get("calls") or 0) + calls,
                    "units": int(old.get("units") or 0) + units, "total": len(d["reviews"]), "vine": vine, "analyzed": len(d["reviews"]) - vine,
                    "lastPull": {"at": now, "new": len(fresh), "upgraded": upgraded, "calls": calls, "units": units, "pages": got_pages,
-                                "stopped": stop_reason, "status": status, "skipped": SKIPPED}}
+                                "stopped": stop_reason, "allStarsDone": done, "skipped": SKIPPED}}
     d["stars"] = {}
     for r in d["reviews"]:
         d["stars"][str(r["star"])] = d["stars"].get(str(r["star"]), 0) + 1
@@ -352,18 +373,30 @@ if not NO_DETAIL:
     dd = call("asin_detail", {"marketplace": "US", "asins": [asin], "includeFields": DETAIL_FIELDS}, "detail.raw.json")
     detail = next((x for x in (dd or {}).get("items") or [] if isinstance(x, dict) and x.get("resultStatus") != "no_data"), None)
     say("商品详情：", "成功" if detail else ("卖家精灵没有这个 ASIN 的详情" if dd else "失败"))
-items, got_pages, stop_reason, status = [], 0, "拉完", None
-for page in range(1, pages + 1):
-    offset = (page - 1) * LIMIT
-    if offset > MAX_OFFSET:
-        stop_reason = f"到了卖家精灵翻页上限（offset {MAX_OFFSET}）"
-        break
-    d = call("asin_review_list", {"marketplace": "US", "asin": asin, "sort": "DATE_DESC", "offset": offset, "limit": LIMIT},
-             f"reviews-{page}.raw.json")
+def review_page(page):
+    return call("asin_review_list", {"marketplace": "US", "asin": asin, "page": page, "size": LIMIT, "sortField": "DATE", "sortOrder": "DESC"},
+                f"reviews-{page}.raw.json")
+
+
+items, got_pages, stop_reason, done = [], 0, "拉完", None              # done = 卖家精灵说评论抓全没有（allStarsDone）
+for page in range(1, MAX_PAGES + 1):
+    d = review_page(page)
+    if page == 1 and d:
+        for k in range(RECHECK):                                        # 没抓全：等一会儿再查第 1 页，最新的评论可能刚入库
+            if d.get("allStarsDone") is not False:
+                break
+            say(f"  卖家精灵还在抓这个父体的评论，等 {WAIT} 秒再查（第 {k + 1} 次）")
+            time.sleep(WAIT)
+            before = len(errors)
+            again = review_page(1)
+            if again is None:
+                del errors[before:]                                      # 再查失败不算这次拉取失败，第一次查到的照用
+                break
+            d = again
     rows = (d or {}).get("reviews") or []
     if d:
         got_pages += 1
-        status = d.get("collectionStatus") or status
+        done = d.get("allStarsDone", done)
     items += rows
     revs = [r for r in map(to_review, rows) if r]
     new_here = sum(1 for r in revs if known.find(r)[0] == "new") if NEW_ONLY else len(revs)
@@ -373,10 +406,10 @@ for page in range(1, pages + 1):
     if NEW_ONLY and d and new_here == 0:
         stop_reason = "这一页全是已有评论"
         break
-    if page == pages and d and int(d.get("totalStoredReviewCount") or 0) > offset + len(rows):
+    if page == MAX_PAGES and d and int(d.get("totalReviewCount") or 0) > page * LIMIT:
         stop_reason = f"到了 --pages {pages} 上限"
-if status in STATUS_HINT:
-    say(f"  评论采集状态 {status}：{STATUS_HINT[status]}")
+if done is False:
+    say("  卖家精灵还没抓全评论，这次只有库里现有的；下次再拉会补上")
 SKIPPED = sum(1 for it in items if to_review(it) is None)
 if SKIPPED:
     say(f"  {SKIPPED} 条评论没有星级或日期，没并入")
@@ -385,4 +418,4 @@ say(f"完成：实际调用卖家精灵 {calls} 次、扣 {units} 单位，拿�
     + (f"，新增 {new} 条并进 data.json，旧行换真原话 {UPG} 条（{stop_reason}）" if MERGE else "") + f" → {out}")
 if AS_JSON:
     print(json.dumps({"asin": asin, "calls": calls, "units": units, "pages": got_pages, "new": new, "upgraded": UPG, "total": len(items),
-                      "detail": bool(detail), "status": status, "skipped": SKIPPED, "errors": errors}, ensure_ascii=False))
+                      "detail": bool(detail), "allStarsDone": done, "skipped": SKIPPED, "errors": errors}, ensure_ascii=False))

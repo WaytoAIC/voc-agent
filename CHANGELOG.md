@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.0.5 · 2026-12-17
+
+- **评论又拉不到了：卖家精灵 12 月上旬改了 `asin_review_list`**，旧参数（`sort` / `limit` / `offset`）直接报「不支持参数」，周跑从 12-10 起拿不到新评论。`workbench/ss_pull.py` 跟着改：
+  - 翻页排序换成 `page` / `size` / `sortField=DATE` / `sortOrder=DESC`（不写排序它默认按点赞数排，增量会漏掉新评论）。
+  - 计费变成按返回条数每 20 条 1 单位，所以增量（`--new-only`）默认一页 20 条、整页已有就停，通常每个 ASIN 2 单位；`--pages N` 的上限仍是 N × 100 条。全量仍一页 100 条。
+  - 评论改成实时抓取：返回 `allStarsDone=false` 时等 `VOC_SS_WAIT` 秒（默认 30）再查第 1 页，最多 2 次；结果里用 `allStarsDone` 代替原来的 `status`。
+  - 日期认三种写法（`yyyy-MM-dd`、带时区的 date-time、毫秒），都换成北京时间 0 点；已购标记 `verified` / `purchased` 都认；星级 0（没解析出来）不并入。
+  - 直连时约三成请求回 404「会话找不到」：原样重发，不算失败、不扣费；不发会话头的服务（本机号池）只握手一次。
+- `skill/SKILL.md` 拉评论的参数、计费、`allStarsDone` 写法同步；`voc.config.example.json`、DEPLOY 里 `weekly.pages` 的说明同步。
+- 测试：桩换成 12-17 真返回的字段；加「没抓全就重查」「三种日期」「增量小页、上限不变」和一条对本机假服务器的联网路径测试，共 37 条。
+  SellerSprite changed `asin_review_list` in early December: the old `sort` / `limit` / `offset` arguments are rejected, so weekly runs stopped getting reviews. `ss_pull.py` now pages with `page` / `size` sorted by date, uses 20-row pages for incremental pulls (billing is now 1 unit per 20 rows), re-checks while `allStarsDone` is false, accepts three date formats and both verified-purchase field names, and resends on session-not-found 404s.
+
 ## v2.0.4 · 2026-11-30
 
 - **投影改写：长评论不再「三次都不合规」**（`skill/project.py` 的 `paraphrase()`）。一两百词的长评论，模型每次总有几个变体和原话连续 8 词重合被拒；原来每次重试都从头生成，三次都凑不齐 k 个。现在合格的变体跨重试累计，只补差的；重试时追加一句提示，要求不照搬原话。防泄露规则没变（不许含敏感词、不许与原话连续 8 词重合）。
