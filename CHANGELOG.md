@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.0.6 · 2026-12-17
+
+- `workbench/ss_pull.py` 不写 `--pages` 时最多拉 200 条评论（原来默认 10 页，v2.0.3 起一页 100 条，等于 1000 条；卖家精灵按每 20 条 1 单位计费后会扣到 50 单位）。`agent/SOUL.md` 里直连兜底那条命令同步改成 `--pages 2`，写明最多扣多少。已经装好的 Agent 把自己 `SOUL.md` 里的 `--pages 10` 改成 `--pages 2`。
+- 测试：缺页那条按实际内容算去重条数，不再假设样例评论的排列。
+  `ss_pull.py` now defaults to at most 200 reviews (was up to 1,000, i.e. 50 units under the new per-20-rows billing); the fallback command in `agent/SOUL.md` uses `--pages 2`. If you already installed the agent, change `--pages 10` to `--pages 2` in your own `SOUL.md`.
+
 ## v2.0.5 · 2026-12-17
 
 - **评论又拉不到了：卖家精灵 12 月上旬改了 `asin_review_list`**，旧参数（`sort` / `limit` / `offset`）直接报「不支持参数」，周跑从 12-10 起拿不到新评论。`workbench/ss_pull.py` 跟着改：

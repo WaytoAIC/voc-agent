@@ -1,6 +1,6 @@
 """卖家精灵直连拉数据：拉详情和评论，可直接并进 data.json（周度增量用）。
 
-用法：python3 workbench/ss_pull.py <ASIN> [--pages 10] [--limit 100] [--no-detail] [--merge] [--new-only] [--json]
+用法：python3 workbench/ss_pull.py <ASIN> [--pages 2] [--limit 100] [--no-detail] [--merge] [--new-only] [--json]
 - 直连卖家精灵 MCP v2：地址和 key 读 Hermes voc 配置的 mcp_servers.sellersprite（key 不打印）；配置里还是 v1 地址
   https://mcp.sellersprite.com/mcp（2026-12-08 下线）时自动改连 https://mcp.sellersprite.com/v2/mcp，key 不用换。
   先 initialize 拿会话再 tools/call，返回按 SSE 解
@@ -19,7 +19,7 @@
     · pulled.calls / pulled.units 累加，pulled.lastPull 记这次拉了几页、新增几条、评论抓全没有（allStarsDone）；stars 重算
     · 没有星级（卖家精灵没解析出来时给 0 或空）或日期的评论不并入，lastPull.skipped 记条数
     · 原始返回留在 <VOC_DATA_DIR>/<ASIN>/_raw/（不进 git）
-- --new-only：一页里全是已有评论就停；--pages N 的上限 = N × 100 条（不管一页几条）
+- --new-only：一页里全是已有评论就停；--pages N 的上限 = N × 100 条（不管一页几条），默认 2 = 200 条、最多 10 单位
 - --json：结尾多打一行 JSON {"asin","calls","units","pages","new","upgraded","total","detail","allStarsDone","skipped","errors"} 给 weekly.py 读
 - 最后打印实际调用次数和扣费单位，算在用户确认的预算里
 - 评论时间 t：卖家精灵给过 yyyy-MM-dd、带时区的 date-time、毫秒三种写法，都换成北京时间当天 0 点的毫秒（和 v1 存进 data.json 的 t 同一口径，去重才对得上）
@@ -42,7 +42,7 @@ ARGS = sys.argv[1:]
 if not ARGS or ARGS[0].startswith("-"):
     sys.exit(__doc__)
 asin = ARGS[0].upper()
-pages = int(ARGS[ARGS.index("--pages") + 1]) if "--pages" in ARGS else 10
+pages = int(ARGS[ARGS.index("--pages") + 1]) if "--pages" in ARGS else 2      # 最多拉几个 100 条；每 100 条 5 单位
 MERGE, NEW_ONLY, AS_JSON, NO_DETAIL = "--merge" in ARGS, "--new-only" in ARGS, "--json" in ARGS, "--no-detail" in ARGS
 SIZED = "--limit" in ARGS
 LIMIT = max(1, min(100, int(ARGS[ARGS.index("--limit") + 1]))) if SIZED else (20 if NEW_ONLY else 100)   # 一页几条（上限 100）；每 20 条扣 1 单位

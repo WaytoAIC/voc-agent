@@ -215,7 +215,7 @@ cd <仓库目录> && python3 workbench/dashboard.py voc-reports/<自家ASIN>/dat
 
 只在「要拿真实数据对外讲课 / 演示，又不能让人认出是哪家店」时做；自己内部用跳过。
 
-1. 真实 ASIN 单独拉到私有目录（不进 git）：`VOC_DATA_DIR=voc-reports/_real python3 workbench/ss_pull.py <真实ASIN> --pages 10 --merge`，再 `python3 <skill>/tag.py voc-reports/_real/<真实ASIN>/data.json`
+1. 真实 ASIN 单独拉到私有目录（不进 git）：`VOC_DATA_DIR=voc-reports/_real python3 workbench/ss_pull.py <真实ASIN> --pages 10 --merge`（最多拉 1000 条；卖家精灵每 20 条扣 1 单位，评论多时最多约 50 单位，先告诉用户），再 `python3 <skill>/tag.py voc-reports/_real/<真实ASIN>/data.json`
 2. 写私有参数 `voc-reports/_real/projection.json`：
    ```json
    {"real": "<真实ASIN>", "alias": "<对外用的假ASIN>", "k": 8, "dateShiftDays": -16, "seed": "任意字符串",
