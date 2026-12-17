@@ -187,11 +187,12 @@ class SsPullTest(unittest.TestCase):
         self.assertEqual((j["calls"], j["units"], j["detail"]), (1, 1, False))
         self.assertNotIn("brand", self.data_json()["product"])
         # 整整一页（--limit 20）且 --pages 2：第二页桩文件不存在 → errors 里记下来，第一页照样并入
-        stub20 = stub_dir(self.tmp, items_from_example(20, min_words=1), "stub20")
-        j, _ = self.pull("--pages", "2", "--limit", "20", stub=stub20)
+        items20 = items_from_example(20, min_words=1)
+        j, _ = self.pull("--pages", "2", "--limit", "20", stub=stub_dir(self.tmp, items20, "stub20"))
         self.assertEqual(j["errors"], ["reviews-2.raw.json"])
         self.assertEqual(j["pages"], 1)
-        self.assertEqual(len(self.data_json()["reviews"]), 20)
+        both = {(it["star"], it["content"]) for it in self.items + items20}                   # 两次拉的去重合并（样例评论变多时，前 12 条长评论不一定都在前 20 条里）
+        self.assertEqual(len(self.data_json()["reviews"]), len(both))
 
     def test_error_is_not_success(self):
         """卖家精灵报错（isError）不当成功：不算调用、不扣单位，errors 记下来，报错原文打出来。"""
