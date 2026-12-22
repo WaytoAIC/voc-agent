@@ -48,6 +48,16 @@ class WeeklyTest(unittest.TestCase):
     def commits(self):
         return T.git(self.tmp, "log", "--format=%s").stdout.strip().splitlines()
 
+    def test_help_and_typos_do_not_start_a_run(self):
+        """--help 只打印说明；参数打错就停。真跑会花额度、写飞书、提交，不能误触发。"""
+        for args, code, says in ((["--help"], 0, "用法："), (["--dryrun"], 1, "不认识的参数：--dryrun"), (["--pages", "3", "B0TEST"], 1, "B0TEST")):
+            r = T.run([T.PY, self.weekly, *args], env=self.env, cwd=self.tmp)
+            self.assertEqual(r.returncode, code, r.stdout + r.stderr)
+            self.assertIn(says, r.stdout + r.stderr)
+        self.assertFalse((self.data / "_runs").exists())
+        r = T.run([T.PY, T.SS_PULL, "--help"], env=self.env, cwd=self.tmp)       # 拉评论的脚本第一个参数是商品编号，写成 --help 也不能拿去查
+        self.assertIn("用法：", r.stdout + r.stderr)
+
     def test_dry_run(self):
         r, rep = self.run_weekly("--dry-run")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

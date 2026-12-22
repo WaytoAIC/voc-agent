@@ -32,6 +32,12 @@ sys.path.insert(0, str(HERE))
 import voccfg  # noqa: E402
 
 ARGS = sys.argv[1:]
+FLAGS = {"--dry-run", "--no-pull", "--no-tag", "--no-actions", "--no-feishu", "--no-commit", "--export", "--asin", "--pages"}
+if {"-h", "--help"} & set(ARGS):
+    sys.exit(print(__doc__))
+_bad = [a for i, a in enumerate(ARGS) if a not in FLAGS and (i == 0 or ARGS[i - 1] not in ("--asin", "--pages"))]
+if _bad:                                                                      # 打错一个字就真跑：会花额度、写飞书、提交
+    sys.exit(f"不认识的参数：{' '.join(_bad)}。没有开跑；说明看 weekly.py --help")
 CFG = voccfg.load(HERE)
 W = {"pages": 3, "detail": True, "competitors": True, "feishu": True, "readback_write": False, "export": False, "commit": True, "commit_sign": "@Hermes",
      **{k: v for k, v in (CFG.get("weekly") or {}).items() if not k.startswith("_")}}
