@@ -85,7 +85,8 @@ class OffsiteFeishuTest(unittest.TestCase):
     def test_unreadable_table_stops_before_writing(self):
         summary = {"output": "records.ndjson", "count": 3}  # 新版命令行不带 --format json 时屏幕上的样子
         old_shape = {"ok": True, "data": {"items": [{"fields": {"原帖链接": link(1)}}]}}
-        for plan in (summary, old_shape, {"ok": False, "error": {"message": "unknown flag: --format"}}, page([], True)):
+        no_flag = {"ok": True, "data": {k: v for k, v in page([1], False)["data"].items() if k != "has_more"}}  # 看不出后面还有没有
+        for plan in (summary, old_shape, no_flag, {"ok": False, "error": {"message": "unknown flag: --format"}}, page([], True)):
             with self.subTest(plan=plan):
                 done, writes = self.sync({"list": {"0": plan}})
                 self.assertNotEqual(done.returncode, 0)

@@ -137,4 +137,4 @@ out.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"读入 {len(rows)} 行，新增 {added} 条（{default_type if 'type' not in col else '按类型列'}），重复跳过 {dup}，日期认不出 {bad}；新增里带备注 {noted} 条 → {out}")
 tag = pathlib.Path(voccfg.__file__).resolve().parent / "tag.py"            # tag.py 和 voccfg.py 总在同一个目录
 env = "".join(f"{k}={shlex.quote(os.environ[k])} " for k in ("VOC_CONFIG", "VOC_DATA_DIR") if os.environ.get(k))   # 这次设了的，下一步也要带上
-print(f"事件总数：{len(events)}。下一步：{env}python3 {shlex.quote(str(tag))} {shlex.quote(str(out))} --events   # 把备注读成「读出来是」(real)，再跑 dashboard.py")
+print(f"事件总数：{len(events)}。先把备注读成「读出来是」（real），再跑 dashboard.py。下一步：{env}python3 {shlex.quote(str(tag))} {shlex.quote(str(out))} --events")   # 命令放行尾，zsh 里也能整行照抄

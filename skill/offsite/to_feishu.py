@@ -56,13 +56,13 @@ def written():
         data = out.get("data") or {}
         names, page = data.get("fields") or [], data.get("data")
         if (not out.get("ok") or not {"原帖链接", "讨论串"} <= set(names) or not isinstance(page, list)
-                or (data.get("has_more") and not page)):
-            why = (out.get("error") or {}).get("message") or "返回里没有「原帖链接」「讨论串」两列，或者没翻完"
+                or "has_more" not in data or (data["has_more"] and not page)):
+            why = (out.get("error") or {}).get("message") or "返回里缺「原帖链接」「讨论串」两列，或者看不出翻完没有"
             sys.exit(f"读不全表里已有的行，先不写，免得写重：{why}\nlark-cli 太旧也会这样，先升级到 1.0.98 或更新")
         for row in page:
             link = re.search(r"https?://[^\s\[\]()'\"]+", str(row[names.index("原帖链接")] or ""))
             have.add(link.group() if link else str(row[names.index("讨论串")] or "").strip())
-        if not data.get("has_more"):
+        if not data["has_more"]:
             return have
         offset += len(page)
 

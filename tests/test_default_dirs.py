@@ -220,6 +220,7 @@ class DefaultDirTest(unittest.TestCase):
                 r = self.py(ev, returns, "--asin", MINE, cwd=cwd)
                 self.assertTrue(pathlib.Path(re.search(r"下一步：python3 '?(.+?tag\.py)'? ", r.stdout).group(1)).exists(), r.stdout)
                 r = self.py(ev, returns, "--asin", MINE, cwd=cwd, VOC_CONFIG=str(skill.parent / "voc.config.json")) if name == "公开写法" else r
+                self.assertTrue(r.stdout.rstrip().endswith(" --events"), r.stdout)      # 命令后面不跟说明：zsh 不认行尾的 #，整行照抄会报错
                 self.assertEqual("下一步：VOC_CONFIG=" in r.stdout, name == "公开写法", r.stdout)      # 用变量指定过口径的，打印的下一步也带着，照抄就能跑
                 if pull:                                                          # 公开版的在 workbench/，只装技能时没有
                     self.py(pull, MINE, "--merge", "--no-detail", cwd=cwd, VOC_SS_STUB=str(stub))

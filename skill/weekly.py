@@ -376,11 +376,21 @@ def s_draft():
 
 
 # ---------- 7 留痕 ----------
+GIT = ["git", "-C", str(ROOT)]
+LITERAL = [*GIT, "--literal-pathspecs"]                                   # 文件名照字面算：目录名里有 [ ] * 也不会带上别的文件
+
+
 def no_commit(res, why, tip=""):
     """这次不提交：终端说清原因；main 再把它拼进最后「完成」那行。"""
     res["commit"] = f"跳过（{why}）"
     log(f"  跳过提交：{why}" + (f"。{tip}" if tip else ""))
     return res
+
+
+def git_names(cmd, names=()):
+    """向 git 要一串文件名。用 -z 取：中文、引号、反斜杠都原样回来。"""
+    r = subprocess.run(cmd, input="\0".join(names), capture_output=True, encoding="utf-8")
+    return [x for x in r.stdout.split("\0") if x]
 
 
 def s_keep():
@@ -413,6 +423,8 @@ def s_keep():
         return no_commit(res, off)
     if not (ROOT / ".git").exists() or not DATA.is_relative_to(ROOT):
         return no_commit(res, "不在 git 仓里", "脚本和数据目录要在同一个 git 仓里才会自动提交")
+    if any(git_names([*GIT, "rev-parse", "-q", "--verify", ref]) for ref in ("MERGE_HEAD", "CHERRY_PICK_HEAD")):
+        return no_commit(res, "仓里有合并或变基没做完", "先把它做完；这次的改动留在本机，下次运转一起提交")
     paths = [DATA / "actions.json", DATA / "actions_check.md", DATA / "timeline.json", hist]
     for a in [OWN, *COMPS]:
         for f in ("data.json", "报告.html", "dashboard.json", "alexa_compare.json", "changes.json"):
@@ -420,23 +432,23 @@ def s_keep():
                 paths.append(DATA / a / f)
     rel = [str(p.relative_to(ROOT)) for p in paths if p.exists()]
     # 被 .gitignore 忽略的不 add，否则整步报失败；--no-index = 以前强制提交过的也按规则算（不加的话 check-ignore 说没忽略，git add 又不收）
-    skip = set(subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotepath=false", "check-ignore", "--no-index", "--", *rel], capture_output=True, encoding="utf-8").stdout.splitlines()) if rel else set()
+    skip = set(git_names([*GIT, "check-ignore", "--no-index", "--stdin", "-z"], rel))
     rel = [p for p in rel if p not in skip]
     if not rel:
         return no_commit(res, f"{DATA.relative_to(ROOT)}/ 在 .gitignore 里，不进 git",
                          "想用 git 留每周历史：先放进自己的私有仓，再删掉 .gitignore 里忽略整个目录的那一行；_real/、_raw/、*.raw.json、*.raw.json.error、**/offsite/raw.json、**/offsite/parts/、_runs/、**/_eval/bad/、runs.jsonl、weekly_draft.md 这几行要有，"
                          "免得真实店铺数据、接口原始返回、日志、运行记录和群草稿一起提交")
-    rc, _ = run(["git", "-C", ROOT, "add", "--", *rel], timeout=60)
+    rc, _ = run([*LITERAL, "add", "--", *rel], timeout=60)
     if rc:
         res["ok"], res["error"] = False, "git add 失败"
         return res
-    staged = subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotepath=false", "diff", "--cached", "--name-only", "--", *rel], capture_output=True, text=True).stdout.splitlines()
+    staged = git_names([*LITERAL, "diff", "--cached", "--name-only", "--no-renames", "-z", "--", *rel])      # 改名算一删一增，旧名字也要带上
     if not staged:
         return no_commit(res, "没有改动")
     sign = os.environ.get("VOC_COMMIT_SIGN") or W["commit_sign"]
     title = f"VOC分析: 每周运转 {STAMP:%Y-%m-%d}——新评论 {REPORT['newReviews']}、打标 {REPORT['tagged']}、入飞书 {REPORT['feishu']} 行" + ("，有失败" if REPORT["problems"] else "") + f" {sign}"
     body = "自动留痕：weekly.py 第 7 步。改动 " + "、".join(staged) + "\n" + "\n".join(f"- {n}：{'完成' if st.get('ok') else '失败'}" for n, st in REPORT["steps"].items())
-    rc, out = run(["git", "-C", ROOT, "commit", "-q", "-m", title, "-m", body, "--", *staged], timeout=60)     # 只提交这次改的；别人先 git add 的还留在暂存区
+    rc, out = run([*LITERAL, "commit", "-q", "-m", title, "-m", body, "--", *staged], timeout=60)     # 只提交这次改的；别人先 git add 的还留在暂存区
     if rc:
         res["ok"], res["error"] = False, "git commit 失败（看日志：多半是这台机器的 git 没配 user.name / user.email，或 commit-msg hook 不认这个落款）"
         return res

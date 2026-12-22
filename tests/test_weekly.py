@@ -117,6 +117,33 @@ class WeeklyTest(unittest.TestCase):
         self.assertEqual(len(self.commits()), 3)
         self.assertTrue(rep["steps"]["留痕"]["commit"].startswith("跳过"))
 
+    def test_unfinished_merge_skips_commit(self):
+        head = T.git(self.tmp, "rev-parse", "HEAD").stdout
+        (self.tmp / ".git" / "MERGE_HEAD").write_text(head, encoding="utf-8")
+        r, rep = self.run_weekly("--no-pull", "--no-tag", "--no-actions", "--no-feishu")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual(rep["steps"]["留痕"]["commit"], "跳过（仓里有合并或变基没做完）")
+        self.assertEqual(T.git(self.tmp, "diff", "--cached", "--name-only").stdout, "")      # 一个文件都没往别人的合并里塞
+
+    def test_commit_takes_names_literally(self):
+        """目录名带方括号，不会带上名字相近的目录；名字带引号的、改过名的都提交得全。"""
+        mine, near = self.tmp / "测试 [1] 线", self.tmp / "测试 1 线"
+        T.copy_example(mine)
+        for d in (mine, near):
+            (d / "_history").mkdir(parents=True)
+            (d / "_history" / "旧.md").write_text("# 旧\n" * 9, encoding="utf-8")
+        T.git(self.tmp, "add", "-A")
+        T.git(self.tmp, "commit", "-q", "-m", "旧的")
+        (mine / "_history" / "旧.md").rename(mine / "_history" / '新 "名".md')
+        (near / "_history" / "旧.md").write_text("# 别人在改\n", encoding="utf-8")
+        T.git(self.tmp, "add", near.name)
+        r = T.run([T.PY, self.weekly, "--no-pull", "--no-tag", "--no-actions", "--no-feishu"], env=T.env(self.tmp, mine), cwd=self.tmp)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        files = T.git(self.tmp, "show", "--name-only", "--no-renames", "-z", "--format=", "HEAD").stdout.split("\0")
+        self.assertIn(f'{mine.name}/_history/新 "名".md', files)
+        self.assertIn(f"{mine.name}/_history/旧.md", files)
+        self.assertFalse([f for f in files if f.startswith(near.name)], files)
+
     def test_outside_git_repo_skips_commit(self):
         other = T.tmpdir("weekly-nogit")
         try:
