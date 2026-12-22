@@ -3,8 +3,10 @@
 ## v2.1.2 · 2026-12-22
 
 - **修时间线**：数据目录的 `_eval/` 里放了不止一份评测结果（`eval-<日期>.json`）时，`skill/timeline.py` 会报错退出，`timeline.json` 不再更新，工作台的 `/api/timeline` 拿不到内容，每周运转也不会提示失败。现在按文件名里的日期排好再读，「模型打标」功能卡取最新一份。补了一条放两份评测结果的测试。
-- `skill/weekly.py`：每周自动提交的清单加上 `actions_check.md`（行动卡巡检结果），数据目录里有这个文件才会带上；默认目录结构下它写在 `skill/` 里，不受影响。
-  Fix: with more than one `eval-<date>.json` in the data directory's `_eval/`, `timeline.py` crashed, so `timeline.json` stopped updating while the weekly run still reported success. Evaluation files are now read in filename (date) order and the tagging card shows the latest one. The weekly auto-commit also picks up `actions_check.md` when it is in the data directory (the default layout writes it under `skill/`, so nothing changes there).
+- **每周运转不再报「git add 失败」**：默认配置下数据目录 `voc-reports/` 在 `.gitignore` 里，第 7 步自动提交必然失败。现在被忽略的文件跳过，并说清原因；周报和时间线照样写在本机。想用 git 留每周历史，先放进自己的私有仓，再去掉那行忽略。
+- `skill/actions.py check --draft`：行动卡巡检稿改写进数据目录（原来写在 `skill/` 里，时间线和每周提交都读不到），每周自动提交的清单也加上它。
+- `skill/tag.py eval`：评测结果改写进数据目录的 `_eval/`（原来写在 `skill/examples/`，时间线读不到）。以前跑出来的 `skill/examples/eval-*.json` 想接着显示，挪进 `voc-reports/_eval/` 就行。
+  Fix: with more than one `eval-<date>.json` in the data directory's `_eval/`, `timeline.py` crashed, so `timeline.json` stopped updating while the weekly run still reported success. Evaluation files are now read in filename (date) order and the tagging card shows the latest one. The weekly run no longer fails at `git add` when the data directory is git-ignored (the default); it skips the commit and says why. `actions.py check --draft` and `tag.py eval` now write into the data directory (`actions_check.md`, `_eval/`), where the timeline and the weekly auto-commit look for them.
 
 ## v2.1.1 · 2026-12-17
 

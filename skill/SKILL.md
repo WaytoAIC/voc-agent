@@ -139,7 +139,7 @@ Alexa for Shopping（原 Rufus）是亚马逊商品页上的 AI 导购。向它�
 ## 五·五、打标质量评测（改词表、换模型、换提示词之后跑）
 
 `<skill>/examples/golden.json` 是 50 条金标评论（楼梯踏板样例，按星级分层抽自竞品，人工复核过的标签当标准答案）。换成自己的品类后，用 `python3 <skill>/tag.py golden-build` 从自己已复核的 `voc-reports/` 里抽一份放到 `<skill>/_eval/golden.json`，之后只改不重建。
-`python3 <skill>/tag.py eval` 用当前模型重新打这 50 条，和金标比：Jaccard、完全一致率、好坏方向一致率，验收线在 `voc.config.json` 的 `acceptance.eval_jaccard` / `eval_polarity_pct`；明细写在金标旁边的 `eval-<日期>.json`。不通过就先看「召回低的标签」和「多打的标签」，改词表说明或提示词，再跑。
+`python3 <skill>/tag.py eval` 用当前模型重新打这 50 条，和金标比：Jaccard、完全一致率、好坏方向一致率，验收线在 `voc.config.json` 的 `acceptance.eval_jaccard` / `eval_polarity_pct`；明细写在数据目录的 `_eval/eval-<日期>.json`（默认 `voc-reports/_eval/`，时间线从这里读）。不通过就先看「召回低的标签」和「多打的标签」，改词表说明或提示词，再跑。
 
 ## 五·六、每周运转（用户说「跑一下本周」「周报」「这周有什么新评论」时）
 

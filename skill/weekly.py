@@ -404,6 +404,11 @@ def s_keep():
             if (DATA / a / f).exists():
                 paths.append(DATA / a / f)
     rel = [str(p.relative_to(ROOT)) for p in paths if p.exists()]
+    skip = set(subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotepath=false", "check-ignore", "--", *rel], capture_output=True, encoding="utf-8").stdout.splitlines()) if rel else set()
+    rel = [p for p in rel if p not in skip]                     # 被 .gitignore 忽略的不 add，否则整步报失败
+    if not rel:
+        res["commit"] = "跳过（数据目录在 .gitignore 里；想留每周历史，先放进自己的私有仓，再去掉那行忽略）"
+        return res
     rc, _ = run(["git", "-C", ROOT, "add", "--", *rel], timeout=60)
     if rc:
         res["ok"], res["error"] = False, "git add 失败"

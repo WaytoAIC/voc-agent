@@ -216,8 +216,9 @@ def check(draft=False):
     print("\n".join(out))
     if draft:
         msg = "**行动项巡检**\n" + "\n".join(out[1:] or ["- 本周没有卡住的行动"]) + "\n请负责人在飞书「行动项跟踪」里处理。"
-        (HERE / "actions_check.md").write_text(msg, encoding="utf-8")
-        print(f"群消息草稿 → {HERE / 'actions_check.md'}（不会自动发）")
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        (DATA_DIR / "actions_check.md").write_text(msg, encoding="utf-8")   # 和 weekly.py 第 7 步读的是同一个目录
+        print(f"群消息草稿 → {DATA_DIR / 'actions_check.md'}（不会自动发）")
     return stuck
 
 

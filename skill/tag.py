@@ -580,7 +580,8 @@ def cmd_eval():
     line_x = acc.get("eval_extra_pct", 80)
     xpct = {f: round(xok[f] / xn[f] * 100, 1) for f in voccfg.EXTRA_FIELDS if xn[f]}
     verdict = "通过" if mj >= line_j and pp >= line_p and all(v >= line_x for v in xpct.values()) else "不通过"
-    out = g.parent / f"eval-{TODAY}.json"
+    out = voccfg.data_dir(HERE) / "_eval" / f"eval-{TODAY}.json"     # 时间线从这里读；别跟着金标集走，公开版的金标集在 skill/examples/
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"date": TODAY, "model": CH["model"], "api": CH["api"], "base": CH["base"], "n": n, "jaccard": mj, "exact_pct": ex, "polarity_pct": pp,
                                "verdict": verdict, "lines": {"jaccard": line_j, "polarity_pct": line_p, "extra_pct": line_x}, "extra_pct": xpct, "usage": {k: stat[k] for k in ("calls", "in", "out")},
                                "per_tag": per_tag, "rows": rows_out}, ensure_ascii=False, indent=1), encoding="utf-8")
