@@ -148,7 +148,9 @@ After installing, restart your agent and say: **"Analyze B0FMJCMKY1"**.
 
 ### 每周怎么运转、留下什么
 
-`python3 skill/weekly.py` 一条命令把一周的事跑完：增量拉评论 → 只给新评论打标 → （脱敏投影）→ 算数 / 报告 / 看板 → 行动卡 → 入飞书 → 群消息草稿 → **留痕**：重算项目时间线、写 `voc-reports/_history/周报-<日期>.md`，并把这次改动的数据 / 报告 / 看板 / 行动卡 / 时间线 / 周报自动 commit（只 add 这几个路径；`weekly.commit` / `commit_sign` 可改，`--no-commit` 跳过）。仓库的 git log 就是项目的运转史。挂到 Hermes 定时后每周一自动跑（DEPLOY 第 9.5 步）；macOS 上 `workbench/voc up` 把工作台装成开机自起的常驻服务，`workbench/voc status` 一屏看工作台 / Hermes / 定时三样在不在。
+`python3 skill/weekly.py` 一条命令把一周的事跑完：增量拉评论 → 只给新评论打标 → （脱敏投影）→ 算数 / 报告 / 看板 → 行动卡 → 入飞书 → 群消息草稿 → **留痕**：重算项目时间线、写 `voc-reports/_history/周报-<日期>.md`。**默认都只存在本机，不进 git、不会自动提交**（`.gitignore` 忽略了整个 `voc-reports/`，终端会写明原因）。挂到 Hermes 定时后每周一自动跑（DEPLOY 第 9.5 步）；macOS 上 `workbench/voc up` 把工作台装成开机自起的常驻服务，`workbench/voc status` 一屏看工作台 / Hermes / 定时三样在不在。
+
+**想用 git 留每周历史**：先把项目放进自己的私有仓，再删掉 `.gitignore` 里 `voc-reports/` 那一行（它下面几行别删，挡的是真实店铺数据、接口原始返回、日志、运行记录和群消息草稿）。之后每次运转自动提交这次改动的数据 / 报告 / 看板 / 行动卡 / 时间线 / 周报，git log 就是项目的运转史；`weekly.commit` / `commit_sign` 可改，`--no-commit` 跳过这一次。
 
 工作台 **设置 → 资产库** 读 `skill/timeline.py` 算出的 `voc-reports/timeline.json`：每次运转、每次 commit、每份文档、每个 ASIN 的数据区间、每张行动卡的里程碑、每条群播报、每次评测串成一条时间线，外加 11 张功能价值卡（做什么、累计做到多少、最近一次、状态）。
 
@@ -180,7 +182,7 @@ skill/
 ├── tag.py            # 打标签：分批调模型、只收词表词、校验、不达线补跑、增量；eval 用金标集（examples/golden.json）量一致率
 ├── import_events.py  # 退货 / 换货 / 买家消息：后台导出表 → data.json 的 events（原因码翻中文、去重、订单号不存）；tag.py --events 读备注
 ├── detail.py         # 工作台产品详情页的数据（概况 / 用户在说什么 / 退货 / 旅程 / 和竞品比），没数据的块返回空
-├── weekly.py         # 每周运转：增量拉评论 → 只给新评论打标 → 投影 → 算数 / 报告 / 看板 → 行动卡 → 入飞书 → 群草稿 → 留痕（周报 + 时间线 + 自动 commit）；写 runs.jsonl（挂 Hermes cron 定时）
+├── weekly.py         # 每周运转：增量拉评论 → 只给新评论打标 → 投影 → 算数 / 报告 / 看板 → 行动卡 → 入飞书 → 群草稿 → 留痕（周报 + 时间线，默认只存本机）；写 runs.jsonl（挂 Hermes cron 定时）
 ├── timeline.py       # 项目时间线 + 功能价值卡 → voc-reports/timeline.json（工作台 设置 → 资产库）
 ├── project.py / llm.py # 脱敏投影（真实自家数据 → 可对外的别名数据）和共用的模型通道
 ├── events_to_feishu.py # 评论 / 退货 / 换货 / 买家消息 → 飞书「VOC 事件明细」一条一行，按事件 ID 和原话去重，缺的选项自动补进字段
@@ -233,7 +235,7 @@ CHANGELOG.md           # 每个版本改了什么
 
 ### Weekly run, timeline and tests
 
-`python3 skill/weekly.py` runs the week in one go (incremental pull → tag new reviews → projection → analyze / report / dashboard → action cards → Feishu → group draft) and ends with a **keep** step: it rebuilds the project timeline, writes `voc-reports/_history/周报-<date>.md` and auto-commits only the files it touched (`weekly.commit`, `weekly.commit_sign`; `--no-commit` to skip). The dashboard is anchored on the run date (`--as-of` / `VOC_AS_OF`); the workbench's Settings → Assets tab shows the timeline and eleven feature cards built by `skill/timeline.py`; on macOS `workbench/voc up` installs the workbench as a launchd service. `python3 -m unittest discover -s tests` runs the offline test suite (standard library only); the same suite, a `weekly.py --dry-run` and `scripts/check_public.py` run on GitHub Actions. `agent/feishu/VOC工作台.base` creates the three Feishu tables in one import.
+`python3 skill/weekly.py` runs the week in one go (incremental pull → tag new reviews → projection → analyze / report / dashboard → action cards → Feishu → group draft) and ends with a **keep** step: it rebuilds the project timeline and writes `voc-reports/_history/周报-<date>.md`. By default nothing is committed: `voc-reports/` is git-ignored, and the run says so. To keep weekly history in git, move the project into your own private repository first, then delete the `voc-reports/` line from `.gitignore` (leave the lines below it: they keep real store data, raw API responses, logs, run records and message drafts out of git). From then on each run commits only the files it touched (`weekly.commit`, `weekly.commit_sign`; `--no-commit` to skip). The dashboard is anchored on the run date (`--as-of` / `VOC_AS_OF`); the workbench's Settings → Assets tab shows the timeline and eleven feature cards built by `skill/timeline.py`; on macOS `workbench/voc up` installs the workbench as a launchd service. `python3 -m unittest discover -s tests` runs the offline test suite (standard library only); the same suite, a `weekly.py --dry-run` and `scripts/check_public.py` run on GitHub Actions. `agent/feishu/VOC工作台.base` creates the three Feishu tables in one import.
 
 ### Limits
 

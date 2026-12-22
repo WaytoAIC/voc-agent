@@ -29,5 +29,18 @@ chrome-profile/
 ~$*
 *.tmp
 
-# 本地分析产出
+# 本地分析产出：默认整个目录不进 git，每周运转也就不会自动提交
+# 想用 git 留每周历史：先把项目放进自己不公开的仓，再只删 voc-reports/ 这一行
 voc-reports/
+# 下面几行别删：真实店铺数据、接口原始返回、日志、运行记录、群消息草稿，哪种情况都不进 git
+_real/
+_raw/
+_runs/
+**/_eval/bad/
+runs.jsonl
+weekly_draft.md
+_events_rows.json
+_events_pull.ndjson
+_actions_pull.ndjson
+*.manifest.json
+workbench/sent.log

@@ -10,11 +10,12 @@
   4 行动卡   actions.py pull → readback（只打印；weekly.readback_write=true 才写回飞书的两个 AI 字段）→ check --draft
   5 入飞书   新评论 / 新事件写进「VOC 事件明细」（_tools/events_to_feishu.py）
   6 群草稿   voc-reports/weekly_draft.md：本周新声音、最大问题变化、退货、卡住的行动。不自动发：工作台设置页「发到群」点了才发
-  7 留痕     timeline.py 重算项目时间线（工作台「资产库」页）；本周周报存 voc-reports/_history/周报-<日期>.md（进 git）；
+  7 留痕     timeline.py 重算项目时间线（工作台「资产库」页）；本周周报存 voc-reports/_history/周报-<日期>.md；
              weekly.commit=true 时把这次运转改动的数据、看板、行动卡、时间线、周报 commit 进仓（只 add 这几个路径，落款 weekly.commit_sign，默认 @Hermes；
-             环境变量 VOC_COMMIT_SIGN 可改；--no-commit 跳过）。仓库历史就是项目时间线，资产随每周运转自动沉淀。
+             环境变量 VOC_COMMIT_SIGN 可改；--no-commit 跳过）。数据目录在 .gitignore 里（公开版默认就是）、或者不在 git 仓里时不提交，
+             终端和最后「完成」那行会写明原因。
 口径：voc.config.json 的 weekly 段（pages / detail / competitors / feishu / readback_write / export / schedule / commit / commit_sign）。
-数据目录：VOC_DATA_DIR（默认 现场分析/；公开版默认 <项目根>/voc-reports，见 voccfg.data_dir）。
+数据目录：VOC_DATA_DIR（默认 现场分析/；公开版默认 <项目根>/voc-reports，只装了技能时是当前目录的 voc-reports，见 voccfg.data_dir）。
 --dry-run：不调卖家精灵、不调模型、不写飞书，只走本地算数和草稿，看流程通不通。
 每次的完整输出在 voc-reports/_runs/weekly-<时间>.log。
 """
@@ -367,9 +368,16 @@ def s_draft():
 
 
 # ---------- 7 留痕 ----------
+def no_commit(res, why, tip=""):
+    """这次不提交：终端说清原因；main 再把它拼进最后「完成」那行。"""
+    res["commit"] = f"跳过（{why}）"
+    log(f"  跳过提交：{why}" + (f"。{tip}" if tip else ""))
+    return res
+
+
 def s_keep():
     res = {}
-    # 本周周报：群草稿 + 这次运转每步的数字，进 git（runs.jsonl 不进仓，这份是留给仓库历史的）
+    # 本周周报：群草稿 + 这次运转每步的数字（runs.jsonl 不进仓，这份是留给仓库历史的）
     hist = DATA / "_history"
     hist.mkdir(exist_ok=True)
     draft = (DATA / "weekly_draft.md").read_text(encoding="utf-8") if (DATA / "weekly_draft.md").exists() else ""
@@ -392,31 +400,31 @@ def s_keep():
     if tl:
         rc, out = run([PY, tl], timeout=120)
         res["timeline"] = rc == 0
-    if "--no-commit" in ARGS or not W["commit"] or DRY:
-        res["commit"] = "跳过（--no-commit / weekly.commit=false / --dry-run）"
-        return res
+    off = "--dry-run 演练" if DRY else "加了 --no-commit" if "--no-commit" in ARGS else "voc.config.json 里 weekly.commit=false" if not W["commit"] else ""
+    if off:
+        return no_commit(res, off)
     if not (ROOT / ".git").exists() or not DATA.is_relative_to(ROOT):
-        res["commit"] = "跳过（不在 git 仓里）"
-        return res
+        return no_commit(res, "不在 git 仓里", "脚本和数据目录要在同一个 git 仓里才会自动提交")
     paths = [DATA / "actions.json", DATA / "actions_check.md", DATA / "timeline.json", hist]
     for a in [OWN, *COMPS]:
         for f in ("data.json", "报告.html", "dashboard.json", "alexa_compare.json", "changes.json"):
             if (DATA / a / f).exists():
                 paths.append(DATA / a / f)
     rel = [str(p.relative_to(ROOT)) for p in paths if p.exists()]
-    skip = set(subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotepath=false", "check-ignore", "--", *rel], capture_output=True, encoding="utf-8").stdout.splitlines()) if rel else set()
-    rel = [p for p in rel if p not in skip]                     # 被 .gitignore 忽略的不 add，否则整步报失败
+    # 被 .gitignore 忽略的不 add，否则整步报失败；--no-index = 以前强制提交过的也按规则算（不加的话 check-ignore 说没忽略，git add 又不收）
+    skip = set(subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotepath=false", "check-ignore", "--no-index", "--", *rel], capture_output=True, encoding="utf-8").stdout.splitlines()) if rel else set()
+    rel = [p for p in rel if p not in skip]
     if not rel:
-        res["commit"] = "跳过（数据目录在 .gitignore 里；想留每周历史，先放进自己的私有仓，再去掉那行忽略）"
-        return res
+        return no_commit(res, f"{DATA.relative_to(ROOT)}/ 在 .gitignore 里，不进 git",
+                         "想用 git 留每周历史：先放进自己的私有仓，再删掉 .gitignore 里忽略整个目录的那一行；_real/、_raw/、_runs/、**/_eval/bad/、runs.jsonl、weekly_draft.md 这几行要有，"
+                         "免得真实店铺数据、日志、运行记录和群草稿一起提交")
     rc, _ = run(["git", "-C", ROOT, "add", "--", *rel], timeout=60)
     if rc:
         res["ok"], res["error"] = False, "git add 失败"
         return res
     staged = subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotepath=false", "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.splitlines()
     if not staged:
-        res["commit"] = "没有改动，不提交"
-        return res
+        return no_commit(res, "没有改动")
     sign = os.environ.get("VOC_COMMIT_SIGN") or W["commit_sign"]
     title = f"VOC分析: 每周运转 {STAMP:%Y-%m-%d}——新评论 {REPORT['newReviews']}、打标 {REPORT['tagged']}、入飞书 {REPORT['feishu']} 行" + ("，有失败" if REPORT["problems"] else "") + f" {sign}"
     body = "自动留痕：weekly.py 第 7 步。改动 " + "、".join(staged) + "\n" + "\n".join(f"- {n}：{'完成' if st.get('ok') else '失败'}" for n, st in REPORT["steps"].items())
@@ -452,7 +460,8 @@ def main():
     bits = [f"新评论 {REPORT['newReviews']}", f"打标 {REPORT['tagged']}", f"卖家精灵 {REPORT['calls']} 次", f"入飞书 {REPORT['feishu']} 行"]
     if DRY:
         bits.insert(0, "演练")
-    REPORT["note"] = "，".join(bits) + ("；失败：" + "；".join(REPORT["problems"]) if REPORT["problems"] else "")
+    kept = (REPORT["steps"].get("留痕") or {}).get("commit") or ""
+    REPORT["note"] = "，".join(bits) + (kept.replace("跳过", "；没有自动提交", 1) if kept.startswith("跳过") else "") + ("；失败：" + "；".join(REPORT["problems"]) if REPORT["problems"] else "")
     with (DATA / "runs.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(REPORT, ensure_ascii=False) + "\n")
     log(f"\n完成 {REPORT['seconds']}s：{REPORT['note']}\n记录 → {DATA / 'runs.jsonl'}；日志 → {REPORT['log']}；群草稿 → {DATA / 'weekly_draft.md'}（工作台设置页点「发到群」）")

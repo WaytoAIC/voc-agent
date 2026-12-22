@@ -3,10 +3,20 @@
 ## v2.1.2 · 2026-12-22
 
 - **修时间线**：数据目录的 `_eval/` 里放了不止一份评测结果（`eval-<日期>.json`）时，`skill/timeline.py` 会报错退出，`timeline.json` 不再更新，工作台的 `/api/timeline` 拿不到内容，每周运转也不会提示失败。现在按文件名里的日期排好再读，「模型打标」功能卡取最新一份。补了一条放两份评测结果的测试。
-- **每周运转不再报「git add 失败」**：默认配置下数据目录 `voc-reports/` 在 `.gitignore` 里，第 7 步自动提交必然失败。现在被忽略的文件跳过，并说清原因；周报和时间线照样写在本机。想用 git 留每周历史，先放进自己的私有仓，再去掉那行忽略。
-- `skill/actions.py check --draft`：行动卡巡检稿改写进数据目录（原来写在 `skill/` 里，时间线和每周提交都读不到），每周自动提交的清单也加上它。
-- `skill/tag.py eval`：评测结果改写进数据目录的 `_eval/`（原来写在 `skill/examples/`，时间线读不到）。以前跑出来的 `skill/examples/eval-*.json` 想接着显示，挪进 `voc-reports/_eval/` 就行。
-  Fix: with more than one `eval-<date>.json` in the data directory's `_eval/`, `timeline.py` crashed, so `timeline.json` stopped updating while the weekly run still reported success. Evaluation files are now read in filename (date) order and the tagging card shows the latest one. The weekly run no longer fails at `git add` when the data directory is git-ignored (the default); it skips the commit and says why. `actions.py check --draft` and `tag.py eval` now write into the data directory (`actions_check.md`, `_eval/`), where the timeline and the weekly auto-commit look for them.
+- **每周运转不再报「git add 失败」，没提交时说清原因**：默认配置下数据目录 `voc-reports/` 在 `.gitignore` 里，第 7 步自动提交必然失败。现在被忽略的文件一律不提交（以前用 `git add -f` 提交过的也一样），终端写「跳过提交：原因」，最后「完成」那行也带上。周报和时间线照样写在本机。
+- **说法改成实话**：默认不进 git、不会自动提交。README、DEPLOY、SKILL、「资产沉淀」功能卡和工作台「运行记录」下面那句话都改了。想用 git 留每周历史，先把项目放进自己的私有仓，再删掉 `.gitignore` 里 `voc-reports/` 那一行；`.gitignore` 补了几行，挡住真实店铺数据、接口原始返回、日志、运行记录和群消息草稿，别一起删。
+- **只装了技能时，数据放在当前目录的 `voc-reports/`**，和 SKILL.md 说的一致。原来没建 `voc.config.json` 时，每周运转和时间线会写到技能安装目录旁边（例如 `~/.claude/skills/voc-reports/`）。那里有产品数据、当前目录的 `voc-reports/` 里还没有的，接着用旧位置，并提醒怎么挪。在完整仓库里用，或者设了 `VOC_DATA_DIR` / `VOC_CONFIG` 的，位置不变。
+- `VOC_DATA_DIR` 写相对路径时按当前目录换成绝对路径。原来不在仓库根目录跑每周运转时，它拉起来的脚本会写到另一个地方。
+- `skill/actions.py check --draft`：行动卡巡检稿改写进数据目录（原来写在 `skill/` 里，时间线和每周提交都读不到），每周提交的清单也加上它。没有行动卡、又没接飞书时，只提示一句「还没有行动卡」就正常退出。
+- `skill/tag.py`：
+  - `eval` 的结果改写进数据目录的 `_eval/`（原来写在 `skill/examples/`，时间线读不到）。
+  - 带 `--n` 或 `--golden` 的算试跑，另存成 `试跑-<时间>.json`，不盖当天的正式结果，也不进时间线。
+  - 没过校验的模型原始回复写到数据目录的 `_eval/bad/`，不再写进程序目录。
+  - `golden-build` 从数据目录抽样（原来到 `skill/` 里找，找不到就退出），写到 `skill/_eval/golden.json`，不动自带的样例金标 `skill/examples/golden.json`。
+- **以前的评测结果怎么接着显示**：挪进项目的 `voc-reports/_eval/`。在完整仓库里用的，去 `skill/examples/` 找 `eval-*.json`；装成技能的，`install.sh` 升级时会先把它们挪到技能目录的 `_eval/`（原来会连同 `examples/` 一起删掉），并打印放在哪。
+- `skill/timeline.py`：数据目录还不存在时自己建，不再报错。
+- `agent/distribution.yaml` 的版本号跟上仓库版本（v1.6.0 起一直停在 1.5.0）。
+  Fix: with more than one `eval-<date>.json` in the data directory's `_eval/`, `timeline.py` crashed, so `timeline.json` stopped updating while the weekly run still reported success. Evaluation files are now read in filename (date) order and the tagging card shows the latest one. The weekly run no longer fails at `git add` when the data directory is git-ignored (the default); it skips the commit and prints why, also in the final summary line, and the docs and the workbench now say that nothing is committed by default. To keep weekly history in git, move the project into your own private repository, then delete only the `voc-reports/` line from `.gitignore`; new lines below it keep real store data, raw API responses, logs, run records and message drafts out. When only the skill is installed and there is no `voc.config.json`, scripts now use `voc-reports/` in the current directory, as SKILL.md says, instead of a folder next to the skill; if product data sits in the old folder and the current directory's `voc-reports/` has none yet, the old folder keeps being used and the script tells you how to move it. A relative `VOC_DATA_DIR` is resolved to an absolute path. `actions.py check --draft` and `tag.py eval` write into the data directory (`actions_check.md`, `_eval/`), where the timeline and the weekly commit look for them; with no action cards and no Feishu, `check` just says so. `eval --n` / `--golden` is a trial run saved under another name, so it never replaces the official result of the day. Rejected model replies go to `_eval/bad/` in the data directory; `golden-build` samples the data directory and writes `skill/_eval/golden.json`, leaving the bundled sample alone. `install.sh` moves earlier `eval-*.json` files out of `examples/` into the skill's `_eval/` before replacing that folder, and prints where they are. `timeline.py` creates the data directory if it is missing.
 
 ## v2.1.1 · 2026-12-17
 

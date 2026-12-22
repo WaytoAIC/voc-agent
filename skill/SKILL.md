@@ -139,11 +139,12 @@ Alexa for Shopping（原 Rufus）是亚马逊商品页上的 AI 导购。向它�
 ## 五·五、打标质量评测（改词表、换模型、换提示词之后跑）
 
 `<skill>/examples/golden.json` 是 50 条金标评论（楼梯踏板样例，按星级分层抽自竞品，人工复核过的标签当标准答案）。换成自己的品类后，用 `python3 <skill>/tag.py golden-build` 从自己已复核的 `voc-reports/` 里抽一份放到 `<skill>/_eval/golden.json`，之后只改不重建。
-`python3 <skill>/tag.py eval` 用当前模型重新打这 50 条，和金标比：Jaccard、完全一致率、好坏方向一致率，验收线在 `voc.config.json` 的 `acceptance.eval_jaccard` / `eval_polarity_pct`；明细写在数据目录的 `_eval/eval-<日期>.json`（默认 `voc-reports/_eval/`，时间线从这里读）。不通过就先看「召回低的标签」和「多打的标签」，改词表说明或提示词，再跑。
+`python3 <skill>/tag.py eval` 用当前模型重新打这 50 条，和金标比：Jaccard、完全一致率、好坏方向一致率，验收线在 `voc.config.json` 的 `acceptance.eval_jaccard` / `eval_polarity_pct`；明细写在数据目录的 `_eval/eval-<日期>.json`（默认 `voc-reports/_eval/`，时间线从这里读）。带 `--n`（只打前几条）或 `--golden`（换一份金标）的算试跑，另存成 `试跑-<时间>.json`，不盖正式结果、不进时间线。不通过就先看「召回低的标签」和「多打的标签」，改词表说明或提示词，再跑。
 
 ## 五·六、每周运转（用户说「跑一下本周」「周报」「这周有什么新评论」时）
 
-`python3 skill/weekly.py` 一条命令：增量拉评论（`workbench/ss_pull.py <ASIN> --merge --new-only`，自家 + 竞品，按日期倒序只拉到已有评论为止）→ `tag.py` 只给新评论打标 → 投影（自家开了 `own.projection` 时）→ analyze / render / dashboard → `actions.py pull / readback / check` → `skill/events_to_feishu.py` 把新评论和新事件写进飞书「VOC 事件明细」→ 起草群消息 `voc-reports/weekly_draft.md` → **留痕**：`timeline.py` 重算项目时间线，写 `voc-reports/_history/周报-<日期>.md`，把这次改动的数据 / 报告 / 看板 / 行动卡 / 时间线 / 周报自动 commit（只 add 这几个路径，落款 `weekly.commit_sign`；`--no-commit` 跳过，不在 git 仓里自动跳过）。
+`python3 skill/weekly.py` 一条命令：增量拉评论（`workbench/ss_pull.py <ASIN> --merge --new-only`，自家 + 竞品，按日期倒序只拉到已有评论为止）→ `tag.py` 只给新评论打标 → 投影（自家开了 `own.projection` 时）→ analyze / render / dashboard → `actions.py pull / readback / check` → `skill/events_to_feishu.py` 把新评论和新事件写进飞书「VOC 事件明细」→ 起草群消息 `voc-reports/weekly_draft.md` → **留痕**：`timeline.py` 重算项目时间线，写 `voc-reports/_history/周报-<日期>.md`。
+- 留痕默认只存在本机，**不进 git、不会自动提交**：`.gitignore` 忽略了整个 `voc-reports/`，终端会写明原因。用户想用 git 留每周历史时：先把项目放进自己的私有仓，再删掉 `.gitignore` 里 `voc-reports/` 那一行（下面几行别删，挡的是真实店铺数据、日志、运行记录和群消息草稿）；之后每次运转自动提交这次改动的数据 / 报告 / 看板 / 行动卡 / 时间线 / 周报（落款 `weekly.commit_sign`，`--no-commit` 跳过这一次）。
 - 结果一行写进 `voc-reports/runs.jsonl`（工作台设置页「运行记录」）；完整日志在 `voc-reports/_runs/`。
 - 看板按运行日锚定「最新完整周」：最新周没评论就是 0，`dashboard.json` 的 `fresh` 写评论 / 退货最新到哪天，`monthly` / `cumulative` 是近 12 个月和累计。回答「这周怎么样」时先看 `fresh`，评论少的产品按月度和累计说，别拿一周的 0 下结论。
 - 群消息草稿**不自动发**：人在工作台设置页「本周群消息草稿」改好点「发到群」才发。你不要替人发。
