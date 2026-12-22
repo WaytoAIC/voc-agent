@@ -2,6 +2,7 @@
 
 用法：python3 <skill>/import_events.py <退货.csv> --asin B0XXXXXXXX [--type 退货|换货|买家消息]
                                                   [--map 日期=date,备注=note,...] [--out voc-reports/<ASIN>/data.json]
+- 不写 --out：并进数据目录里的 <ASIN>/data.json，和别的脚本同一个地方（见 voccfg.data_dir，VOC_DATA_DIR 可改）。
 - 认得的表：亚马逊 FBA 退货报告（return-date / sku / reason / customer-comments）、赛狐 / 领星导出的退货表、买家消息导出、自己整理的表。
   列名自动认（中英文都认）：日期 · 款式 / sku / msku · 原因 / reason（平台原因码）· 备注 / customer-comments / 留言 / 消息内容 · 类型 · 数量 · 订单号（只用来去重，不存）。
   认不出的列用 --map 自己指：--map 退款时间=date,买家留言=note
@@ -52,7 +53,7 @@ asin = (opt("--asin") or "").upper()
 if not re.fullmatch(r"B0[A-Z0-9]{8}", asin):
     sys.exit("要 --asin B0XXXXXXXX")
 default_type = TYPES.get(opt("--type", "退货").lower(), opt("--type", "退货"))
-out = pathlib.Path(opt("--out") or HERE.parent / asin / "data.json")
+out = pathlib.Path(opt("--out") or voccfg.data_dir(HERE) / asin / "data.json")
 if not out.exists():
     sys.exit(f"{out} 还不存在：先有这个产品的评论数据（卖家精灵 / import_reviews.py），再导退货")
 
@@ -132,4 +133,5 @@ for r in rows:
 events.sort(key=lambda e: e["date"])
 out.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"读入 {len(rows)} 行，新增 {added} 条（{default_type if 'type' not in col else '按类型列'}），重复跳过 {dup}，日期认不出 {bad}；新增里带备注 {noted} 条 → {out}")
-print(f"事件总数：{len(events)}。下一步：python3 {HERE.parent / 'tag.py'} {out} --events   # 把备注读成「读出来是」(real)，再跑 dashboard.py")
+tag = pathlib.Path(voccfg.__file__).resolve().parent / "tag.py"            # tag.py 和 voccfg.py 总在同一个目录
+print(f"事件总数：{len(events)}。下一步：python3 {tag} {out} --events   # 把备注读成「读出来是」(real)，再跑 dashboard.py")

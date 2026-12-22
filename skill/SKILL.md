@@ -144,7 +144,7 @@ Alexa for Shopping（原 Rufus）是亚马逊商品页上的 AI 导购。向它�
 ## 五·六、每周运转（用户说「跑一下本周」「周报」「这周有什么新评论」时）
 
 `python3 skill/weekly.py` 一条命令：增量拉评论（`workbench/ss_pull.py <ASIN> --merge --new-only`，自家 + 竞品，按日期倒序只拉到已有评论为止）→ `tag.py` 只给新评论打标 → 投影（自家开了 `own.projection` 时）→ analyze / render / dashboard → `actions.py pull / readback / check` → `skill/events_to_feishu.py` 把新评论和新事件写进飞书「VOC 事件明细」→ 起草群消息 `voc-reports/weekly_draft.md` → **留痕**：`timeline.py` 重算项目时间线，写 `voc-reports/_history/周报-<日期>.md`。
-- 留痕默认只存在本机，**不进 git、不会自动提交**：`.gitignore` 忽略了整个 `voc-reports/`，终端会写明原因。用户想用 git 留每周历史时：先把项目放进自己的私有仓，再删掉 `.gitignore` 里 `voc-reports/` 那一行（下面几行别删，挡的是真实店铺数据、日志、运行记录和群消息草稿）；之后每次运转自动提交这次改动的数据 / 报告 / 看板 / 行动卡 / 时间线 / 周报（落款 `weekly.commit_sign`，`--no-commit` 跳过这一次）。
+- 留痕默认只存在本机，**不进 git、不会自动提交**：`.gitignore` 忽略了整个 `voc-reports/`，终端会写明原因。用户想用 git 留每周历史时：先把项目放进自己的私有仓，再删掉 `.gitignore` 里 `voc-reports/` 那一行（下面几行别删，挡的是真实店铺数据、接口原始返回、日志、运行记录和群消息草稿）；之后每次运转自动提交这次改动的数据 / 报告 / 看板 / 行动卡 / 时间线 / 周报（落款 `weekly.commit_sign`，`--no-commit` 跳过这一次）。
 - 结果一行写进 `voc-reports/runs.jsonl`（工作台设置页「运行记录」）；完整日志在 `voc-reports/_runs/`。
 - 看板按运行日锚定「最新完整周」：最新周没评论就是 0，`dashboard.json` 的 `fresh` 写评论 / 退货最新到哪天，`monthly` / `cumulative` 是近 12 个月和累计。回答「这周怎么样」时先看 `fresh`，评论少的产品按月度和累计说，别拿一周的 0 下结论。
 - 群消息草稿**不自动发**：人在工作台设置页「本周群消息草稿」改好点「发到群」才发。你不要替人发。
@@ -152,6 +152,7 @@ Alexa for Shopping（原 Rufus）是亚马逊商品页上的 AI 导购。向它�
 - 口径在 `voc.config.json` 的 `weekly` 段；定时由 Hermes cron 跑同一条命令（`hermes cron list`，见 DEPLOY 第 9.5 步）。
 - 要花钱的只有拉评论（每个 ASIN 1 次详情 + 评论每 20 条 1 单位，增量一页 20 条、整页已有就停，通常每个 ASIN 2 单位；报错和空结果不扣）；用户问本周花了多少，读 `runs.jsonl` 最后一行的 `calls`（成功调用次数，是实际扣费的上限）。
 - 先看流程通不通：`--dry-run`（不调卖家精灵、不调模型、不写飞书）。
+- 只装了技能（旁边没有 `workbench/`）时：在自己的项目目录里跑 `python3 <skill>/weekly.py --no-pull`，看板那步自动跳过。拉评论的脚本也在 `workbench/` 里，所以新评论先按第一部分第 2 步拉好、写进 `data.json`。
 
 ## 五·七、项目时间线与资产库（用户说「这个项目做到哪了」「做了什么」「资产库」时）
 

@@ -1,4 +1,5 @@
-"""默认目录对得上：行动卡巡检稿、打标评测结果、时间线都写进同一个数据目录，读的一方才找得到；每周留痕不提交时把原因说清楚。
+"""默认目录对得上：导入、拉评论、行动卡巡检稿、打标评测结果、时间线都写进同一个数据目录，读的一方才找得到；
+每周运转拉起来的脚本和它用同一份口径；每周留痕不提交时把原因说清楚。
 
 公开版的脚本在 skill/、数据在 voc-reports/，两个目录不是同一个。这里把脚本拷成三种摆法来跑，环境变量 VOC_CONFIG、VOC_DATA_DIR 都不设，
 和刚装好的电脑一样：完整仓（公开写法 / 本地写法）、只装了技能。
@@ -6,13 +7,17 @@
 import datetime as dt
 import json
 import pathlib
+import re
 import shutil
+import threading
 import unittest
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import test_weekly as W
 import voctest as T
 
 OWN = W.OWN
+MINE, MY_TAG = "B0MYOWN001", "我的问题甲"                                # 自己口径里的自家编号和问题标签，样例口径里都没有
 TODAY = dt.date.today().isoformat()
 QUIET = ("--no-pull", "--no-tag", "--no-actions", "--no-feishu")
 CARD = {"id": "A1", "problem": "测试", "adopt": "采纳", "status": "进行中", "verifyDate": None, "judgement": None, "review": None}
@@ -39,6 +44,22 @@ import tag
 tag.ask = lambda *a, **k: ("这不是 JSON", {{"in": 0, "out": 0}})
 tag.run_batches([(0, {{"star": 5, "en": "Love them"}})], {{}}, "打标")
 """
+
+
+class FakeModel(BaseHTTPRequestHandler):
+    """本机假模型：每条评论都回「我的问题甲」。只有自己的口径认得这个词，用错口径就会当词表外丢掉。"""
+
+    def do_POST(self):
+        user = json.loads(self.rfile.read(int(self.headers["Content-Length"])))["messages"][1]["content"]
+        items = [{"i": x["i"], "zh": "假的中文意思", "tags": [MY_TAG], "diy": [], "who": [], "where": []} for x in json.loads(user.split("\n", 1)[1])]
+        body = json.dumps({"choices": [{"message": {"content": json.dumps({"items": items})}}]}).encode()
+        self.send_response(200)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, *a):
+        pass
 
 
 def lay_out(dst, skill="skill", wb="workbench"):
@@ -174,12 +195,75 @@ class DefaultDirTest(unittest.TestCase):
         self.assertTrue((work / "mydata" / "timeline.json").exists())
         self.assertFalse((self.proj / "mydata").exists())
 
+    def test_import_and_pull_share_one_place(self):
+        """导评论、导退货、拉评论都不写 --out，从别的目录启动：进的是同一个 data.json，就在别的脚本读的那个数据目录里，别处一个文件都不多。"""
+        away, sub, stub = self.tmp / "away", self.proj / "sub", self.tmp / "stub"
+        for d in (away, sub, stub):
+            d.mkdir()
+        reviews, returns = self.tmp / "评论.csv", self.tmp / "退货.csv"
+        reviews.write_text("星级,评论内容,日期\n1,They slide off the stairs,2026-12-01\n", encoding="utf-8")
+        returns.write_text("return-date,sku,reason,customer-comments\n2026-12-02,JUTE-15,DEFECTIVE,Slips on wood\n", encoding="utf-8")
+        page = json.dumps({"reviews": [{"star": 5, "date": "2026-12-03", "title": "Good grip", "content": "Stays put on wooden steps"}]})
+        (stub / "reviews-1.raw.json").write_text(json.dumps({"result": {"content": [{"type": "text", "text": page}]}}), encoding="utf-8")
+        pub, bare, local = (self.tmp / d for d in ("pub", "bare", "local"))
+        cases = {"公开写法": (lay_out(pub), pub / "voc-reports", away),
+                 "没建口径文件": (lay_out(bare), bare / "voc-reports", away),
+                 "本地写法": (lay_out(local, "现场分析", "工作台"), local / "现场分析", away),
+                 "只装了技能": (lay_out(self.home / ".claude" / "skills", "voc-agent", None), self.proj / "voc-reports", sub)}
+        for d in (pub, local, self.proj):
+            T.make_config(d, own=OWN)
+        for name, (skill, data, cwd) in cases.items():
+            with self.subTest(name):
+                before = set(files(self.tmp))
+                imp, ev, pull = (next(skill.parent.rglob(f), None) for f in ("import_reviews.py", "import_events.py", "ss_pull.py"))
+                self.py(imp, reviews, "--asin", MINE, cwd=cwd)
+                r = self.py(ev, returns, "--asin", MINE, cwd=cwd)
+                self.assertTrue(pathlib.Path(re.search(r"下一步：python3 (.+?tag\.py) ", r.stdout).group(1)).exists(), r.stdout)
+                if pull:                                                          # 公开版的在 workbench/，只装技能时没有
+                    self.py(pull, MINE, "--merge", "--no-detail", cwd=cwd, VOC_SS_STUB=str(stub))
+                d = json.loads((data / MINE / "data.json").read_text(encoding="utf-8"))
+                self.assertEqual((len(d["reviews"]), len(d["events"])), (2 if pull else 1, 1))
+                self.assertEqual(set(files(self.tmp)) - before, {str((data / MINE / "data.json").relative_to(self.tmp))})
+
     def test_timeline_makes_data_dir(self):
         """刚装好、数据目录还不存在：时间线自己建目录，不报错。"""
         skill = lay_out(self.proj)
         T.make_config(self.proj, own=OWN)
         self.py(skill / "timeline.py", cwd=self.proj)
         self.assertTrue((self.proj / "voc-reports" / "timeline.json").exists())
+
+    # ---------- 每周运转用谁的口径 ----------
+    def test_weekly_passes_own_config(self):
+        """只装了技能、项目目录里有自己的口径：每周运转打标用自己的词表，时间线还是自己的；没有看板脚本就跳过并说明，不算失败。"""
+        skill = lay_out(self.home / ".claude" / "skills", "voc-agent", None)
+        (skill / "dashboard.py").unlink(missing_ok=True)                          # 公开版的看板脚本在 workbench/，只装技能时没有
+        neg = T.load_config()["tags"]["neg"]
+        T.make_config(self.proj, own=MINE, tags={"neg": {**neg, MY_TAG: next(v for k, v in neg.items() if not k.startswith("_"))}})
+        data, d = self.proj / "voc-reports", T.example_data()
+        new = next(r for r in d["reviews"] if not r.get("vine"))                  # 一条还没打标的新评论
+        for k in ("zh", "tags", "tagger", "xtagger", "diy", "who", "where"):
+            new.pop(k, None)
+        T.copy_example(data, MINE, demo=False, product={**d["product"], "asin": MINE}, reviews=d["reviews"])
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), FakeModel)
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        r = self.py(skill / "weekly.py", "--no-pull", cwd=self.proj, VOC_LLM_BASE=f"http://127.0.0.1:{srv.server_address[1]}", no_proxy="127.0.0.1")
+        got = json.loads((data / MINE / "data.json").read_text(encoding="utf-8"))["reviews"]
+        self.assertEqual(next(x for x in got if x["en"] == new["en"])["tags"], [MY_TAG])
+        self.assertEqual(json.loads((data / "timeline.json").read_text(encoding="utf-8"))["own"], MINE)
+        self.assertIn("没有 dashboard.py，跳过看板", r.stdout)
+        draft = (data / "weekly_draft.md").read_text(encoding="utf-8")
+        self.assertIn(f"报告已更新：voc-reports/{MINE}/报告.html", draft)
+        self.assertNotIn("看板、报告已更新", draft)
+
+    def test_weekly_passes_relative_config(self):
+        """VOC_CONFIG 写相对路径、从别的目录启动：每周运转拉起来的脚本用的还是这份口径，不落回样例。"""
+        skill, mine = lay_out(self.proj), self.tmp / "mine"
+        mine.mkdir()
+        T.make_config(mine, own=MINE)
+        self.py(skill / "weekly.py", "--dry-run", cwd=self.tmp, VOC_CONFIG="mine/voc.config.json")
+        self.assertEqual(json.loads((mine / "voc-reports" / "timeline.json").read_text(encoding="utf-8"))["own"], MINE)
 
     # ---------- 行动卡 ----------
     def test_check_without_cards_or_feishu(self):
@@ -331,6 +415,8 @@ class KeepStepTest(W.WeeklyTest):
         data = self.tmp / ("品线/测试/数据" if (T.ROOT / "品线").exists() else "现场分析" if T.LOCAL else "voc-reports")
         private = ["_real/B0REAL0001/data.json", "_real/projection.json", f"{OWN}/_raw/reviews-1.raw.json", "_runs/weekly-20260101-0900.log", "_eval/bad/打标-090000-0.txt",
                    "runs.jsonl", "weekly_draft.md", "_events_rows.json", "_events_pull.ndjson", "_actions_pull.ndjson", "导出.manifest.json"]
+        if not T.LOCAL:                                                                   # 只查 skill/ 写法的仓：不带 --merge 拉评论、采 Reddit 时，原始返回直接放在产品目录下
+            private += [f"{OWN}/{f}" for f in ("detail.raw.json", "reviews-1.raw.json", "reviews-1.raw.json.error", "offsite/raw.json")]
         public = [f"{OWN}/data.json", "timeline.json", "actions_check.md", "_history/周报-2026-01-01.md", "_eval/eval-2026-01-01.json"]
         for f in private + public:
             (data / f).parent.mkdir(parents=True, exist_ok=True)

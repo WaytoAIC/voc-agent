@@ -23,7 +23,7 @@
 - --json：结尾多打一行 JSON {"asin","calls","units","pages","new","upgraded","total","detail","allStarsDone","skipped","errors"} 给 weekly.py 读
 - 最后打印实际调用次数和扣费单位，算在用户确认的预算里
 - 评论时间 t：卖家精灵给过 yyyy-MM-dd、带时区的 date-time、毫秒三种写法，都换成北京时间当天 0 点的毫秒（和 v1 存进 data.json 的 t 同一口径，去重才对得上）
-- 环境变量：VOC_DATA_DIR 换数据目录（默认 ./voc-reports）；VOC_SS_STUB=<目录> 用已存的 *.raw.json 代替联网（测试）
+- 环境变量：VOC_DATA_DIR 换数据目录（默认和别的脚本同一个，见 voccfg.data_dir）；VOC_SS_STUB=<目录> 用已存的 *.raw.json 代替联网（测试）
 """
 import datetime as dt
 import json
@@ -35,12 +35,16 @@ import time
 import urllib.error
 import urllib.request
 
-ROOT = pathlib.Path(os.environ.get("VOC_DATA_DIR") or pathlib.Path.cwd() / "voc-reports").expanduser()
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import voccfg  # noqa: E402
+
 CFG = pathlib.Path.home() / ".hermes/profiles" / os.environ.get("VOC_HERMES_PROFILE", "voc") / "config.yaml"
 STUB = pathlib.Path(os.environ["VOC_SS_STUB"]) if os.environ.get("VOC_SS_STUB") else None   # 测试用：从这个目录读已存的 *.raw.json，不联网
 ARGS = sys.argv[1:]
 if not ARGS or ARGS[0].startswith("-"):
     sys.exit(__doc__)
+ROOT = voccfg.data_dir(HERE)
 asin = ARGS[0].upper()
 pages = int(ARGS[ARGS.index("--pages") + 1]) if "--pages" in ARGS else 2      # 最多拉几个 100 条；每 100 条 5 单位
 MERGE, NEW_ONLY, AS_JSON, NO_DETAIL = "--merge" in ARGS, "--new-only" in ARGS, "--json" in ARGS, "--no-detail" in ARGS

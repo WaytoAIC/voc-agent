@@ -2,6 +2,7 @@
 
 用法：python3 <skill>/import_reviews.py <评论.csv> --asin B0XXXXXXXX [--name 产品名] [--brand 品牌] [--role 自家|竞品]
                                                    [--map 星级=rating,内容=body,...] [--out voc-reports/<ASIN>/data.json]
+- 不写 --out：写到数据目录里的 <ASIN>/data.json，和别的脚本同一个地方（见 voccfg.data_dir，VOC_DATA_DIR 可改）。
 - 列名自动认（中英文都认）：星级 / 评分 / rating · 内容 / 评论内容 / content / body · 标题 / title · 日期 / 评论时间 / date ·
   款式 / 变体 / variant / sku · vine / 送测 · vp / verified / 已验证购买。认不出的列用 --map 自己指。
 - 日期认得：2026-10-05、2026/10/05、10/5/2026、"Reviewed in the United States on October 5, 2026"。
@@ -122,7 +123,7 @@ def main():
     errs = voccfg.validate(data)
     if errs:
         sys.exit("导出的结构不对：" + "；".join(errs))
-    out = pathlib.Path(arg("--out") or HERE.parent / asin / "data.json")
+    out = pathlib.Path(arg("--out") or voccfg.data_dir(HERE) / asin / "data.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists() and "--force" not in sys.argv:
         sys.exit(f"{out} 已存在，加 --force 覆盖")

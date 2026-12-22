@@ -35,6 +35,9 @@ voc-reports/
 # 下面几行别删：真实店铺数据、接口原始返回、日志、运行记录、群消息草稿，哪种情况都不进 git
 _real/
 _raw/
+*.raw.json
+*.raw.json.error
+**/offsite/raw.json
 _runs/
 **/_eval/bad/
 runs.jsonl

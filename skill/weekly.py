@@ -6,7 +6,7 @@
              演示数据、还没分析过的 ASIN 不拉；自家开了脱敏投影（own.projection.enabled）时拉的是真实 ASIN，落 voc-reports/_real/（不进仓）
   2 打标签   tag.py 只补新评论；自家 events 里还没读过的备注跑 tag.py --events（模型通道见 tag.py）；投影模式下打的是真实数据
   2.5 投影   own.projection.enabled 时跑 _tools/project.py --check：真实数据 → 别名 data.json（原话改写、等比扩增、日期平移），核对分布与出口扫描
-  3 算数     有新东西的竞品各跑 analyze.py；自家 analyze.py --vs 全部竞品；render.py 报告；dashboard.py 看板；--export 顺手重建离线版
+  3 算数     有新东西的竞品各跑 analyze.py；自家 analyze.py --vs 全部竞品；render.py 报告；dashboard.py 看板（只装了技能时没有它，跳过）；--export 顺手重建离线版
   4 行动卡   actions.py pull → readback（只打印；weekly.readback_write=true 才写回飞书的两个 AI 字段）→ check --draft
   5 入飞书   新评论 / 新事件写进「VOC 事件明细」（_tools/events_to_feishu.py）
   6 群草稿   voc-reports/weekly_draft.md：本周新声音、最大问题变化、退货、卡住的行动。不自动发：工作台设置页「发到群」点了才发
@@ -47,8 +47,10 @@ TOOLS = HERE / "_tools" if (HERE / "_tools").exists() else HERE            # 本
 ROOT = HERE.parent
 DATA = voccfg.data_dir(HERE)                                                  # VOC_DATA_DIR，否则 现场分析/（本地）或 voc-reports/（公开版）
 os.environ["VOC_DATA_DIR"] = str(DATA)                                        # 子脚本（ss_pull / actions / events_to_feishu / serve）用同一个数据目录
+os.environ["VOC_CONFIG"] = CFG["_path"]                                       # 也用同一份口径：它们在 ROOT 里跑，自己去找会找成样例。放在 data_dir 后面，因为它要看这个变量原来设没设
 WB = next((p for p in (ROOT / "工作台", ROOT / "workbench") if p.exists()), ROOT / "工作台")
 SS_PULL = next((p for p in (TOOLS / "ss_pull.py", WB / "ss_pull.py") if p.exists()), TOOLS / "ss_pull.py")
+DASH = next((p for p in (HERE / "dashboard.py", WB / "dashboard.py") if p.exists()), None)   # 只装了技能时没有
 REAL_DATA = DATA / "_real"                                                    # 投影模式：真实自家数据目录
 REAL = None
 if PROJ:
@@ -250,11 +252,14 @@ def s_calc():
         else:
             run([PY, HERE / "render.py", DATA / OWN / "data.json"])
             res["rendered"].append(OWN)
-        dash = next((p for p in (HERE / "dashboard.py", WB / "dashboard.py") if p.exists()), HERE / "dashboard.py")
-        rc, _ = run([PY, dash, DATA / OWN / "data.json", *(["--vs", *[DATA / a / "data.json" for a in comps]] if comps else [])])
-        res["dashboard"] = rc == 0
-        if rc:
-            res["ok"], res["error"] = False, f"dashboard.py 退出码 {rc}"
+        if DASH:
+            rc, _ = run([PY, DASH, DATA / OWN / "data.json", *(["--vs", *[DATA / a / "data.json" for a in comps]] if comps else [])])
+            res["dashboard"] = rc == 0
+            if rc:
+                res["ok"], res["error"] = False, f"dashboard.py 退出码 {rc}"
+        else:
+            res["note"] = "没有 dashboard.py，跳过看板（只装了技能时没有它，要看板得用完整仓库）"
+            log("  " + res["note"])
         chg = HERE / "_demo" / "build_changes.py"                             # 「改动与效果」示意周曲线往后延到最新完整周（只有本地演示仓有）
         if chg.exists() and (DATA / OWN / "changes.json").exists():
             run([PY, chg])
@@ -360,7 +365,10 @@ def s_draft():
         L += ["  " + l for l in ck.splitlines()[1:]]
     if REPORT["problems"]:
         L.append("- 本次运转有失败：" + "；".join(REPORT["problems"]))
-    L.append("- 看板、报告已更新：本机工作台 http://127.0.0.1:8790（点「产品」看详情；设置 → 资产库看时间线）")
+    if DASH:
+        L.append("- 看板、报告已更新：本机工作台 http://127.0.0.1:8790（点「产品」看详情；设置 → 资产库看时间线）")
+    elif (DATA / OWN / "报告.html").exists():
+        L.append(f"- 报告已更新：{DATA.name}/{OWN}/报告.html")
     text = "\n".join(L)
     (DATA / "weekly_draft.md").write_text(text + "\n", encoding="utf-8")
     log(text)
@@ -416,8 +424,8 @@ def s_keep():
     rel = [p for p in rel if p not in skip]
     if not rel:
         return no_commit(res, f"{DATA.relative_to(ROOT)}/ 在 .gitignore 里，不进 git",
-                         "想用 git 留每周历史：先放进自己的私有仓，再删掉 .gitignore 里忽略整个目录的那一行；_real/、_raw/、_runs/、**/_eval/bad/、runs.jsonl、weekly_draft.md 这几行要有，"
-                         "免得真实店铺数据、日志、运行记录和群草稿一起提交")
+                         "想用 git 留每周历史：先放进自己的私有仓，再删掉 .gitignore 里忽略整个目录的那一行；_real/、_raw/、*.raw.json、*.raw.json.error、**/offsite/raw.json、_runs/、**/_eval/bad/、runs.jsonl、weekly_draft.md 这几行要有，"
+                         "免得真实店铺数据、接口原始返回、日志、运行记录和群草稿一起提交")
     rc, _ = run(["git", "-C", ROOT, "add", "--", *rel], timeout=60)
     if rc:
         res["ok"], res["error"] = False, "git add 失败"
