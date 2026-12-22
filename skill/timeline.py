@@ -184,7 +184,7 @@ def collect():
                 events.append(ev(f[0], "播报", f"发到 {f[2]}" + ("" if f[1] == "ok" else "（失败）"), f[3], time=f[0][11:16], ok=f[1] == "ok"))
 
     # ---- 评测 ----
-    evals = sorted(_json(p) for p in glob.glob(str(DATA / "_eval" / "eval-*.json")))
+    evals = [_json(p) for p in sorted(glob.glob(str(DATA / "_eval" / "eval-*.json")))]   # 按文件名（日期）排，别拿读出来的字典比大小
     evals = [e for e in evals if e]
     for e in evals:
         events.append(ev(e.get("date", ""), "评测", f"打标金标评测 {e.get('model', '')}", f"{e.get('n')} 条：Jaccard {e.get('jaccard')}，方向一致 {e.get('polarity_pct')}%，完全一致 {e.get('exact_pct')}%"))

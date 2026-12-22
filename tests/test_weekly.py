@@ -79,6 +79,7 @@ class WeeklyTest(unittest.TestCase):
         self.assertTrue(list((self.data / "_runs").glob("weekly-*.log")))
 
     def test_keep_step_commits_only_touched_paths(self):
+        (self.data / "actions_check.md").write_text("巡检：卡住 1 处\n", encoding="utf-8")
         r, rep = self.run_weekly("--no-pull", "--no-tag", "--no-actions", "--no-feishu")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertFalse(rep["dry"])
@@ -90,8 +91,9 @@ class WeeklyTest(unittest.TestCase):
         today = dt.date.today().isoformat()
         self.assertEqual(log[0], f"VOC分析: 每周运转 {today}——新评论 0、打标 0、入飞书 0 行 @Claude Code")
         files = T.git(self.tmp, "show", "--name-only", "--format=", "HEAD").stdout.split()
+        self.assertIn(f"{self.data.name}/actions_check.md", files)          # 行动卡巡检结果跟着每周提交，免得仓库一直不干净
         allowed = {f"{self.data.name}/{OWN}/data.json", f"{self.data.name}/{OWN}/报告.html", f"{self.data.name}/{OWN}/dashboard.json",
-                   f"{self.data.name}/timeline.json", f"{self.data.name}/_history/周报-{today}.md"}
+                   f"{self.data.name}/timeline.json", f"{self.data.name}/actions_check.md", f"{self.data.name}/_history/周报-{today}.md"}
         self.assertTrue(set(files) <= allowed, files)
         self.assertIn(f"{self.data.name}/{OWN}/dashboard.json", files)
         self.assertIn(f"{self.data.name}/_history/周报-{today}.md", files)

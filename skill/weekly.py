@@ -398,7 +398,7 @@ def s_keep():
     if not (ROOT / ".git").exists() or not DATA.is_relative_to(ROOT):
         res["commit"] = "跳过（不在 git 仓里）"
         return res
-    paths = [DATA / "actions.json", DATA / "timeline.json", hist]
+    paths = [DATA / "actions.json", DATA / "actions_check.md", DATA / "timeline.json", hist]
     for a in [OWN, *COMPS]:
         for f in ("data.json", "报告.html", "dashboard.json", "alexa_compare.json", "changes.json"):
             if (DATA / a / f).exists():

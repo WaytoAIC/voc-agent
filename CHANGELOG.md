@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.1.2 · 2026-12-22
+
+- **修时间线**：数据目录的 `_eval/` 里放了不止一份评测结果（`eval-<日期>.json`）时，`skill/timeline.py` 会报错退出，`timeline.json` 不再更新，工作台的 `/api/timeline` 拿不到内容，每周运转也不会提示失败。现在按文件名里的日期排好再读，「模型打标」功能卡取最新一份。补了一条放两份评测结果的测试。
+- `skill/weekly.py`：每周自动提交的清单加上 `actions_check.md`（行动卡巡检结果），数据目录里有这个文件才会带上。
+  Fix: with more than one `eval-<date>.json` in the data directory's `_eval/`, `timeline.py` crashed, so `timeline.json` stopped updating while the weekly run still reported success. Evaluation files are now read in filename (date) order and the tagging card shows the latest one. The weekly auto-commit also picks up `actions_check.md` when it is in the data directory.
+
 ## v2.1.1 · 2026-12-17
 
 - `skill/tag.py`：读 `diy` / `who` / `where` 时，模型偶尔把单个值写成字符串而不是数组，原来会反复重打、最后漏掉，现在照收。
