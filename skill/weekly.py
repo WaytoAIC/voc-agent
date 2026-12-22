@@ -424,19 +424,19 @@ def s_keep():
     rel = [p for p in rel if p not in skip]
     if not rel:
         return no_commit(res, f"{DATA.relative_to(ROOT)}/ 在 .gitignore 里，不进 git",
-                         "想用 git 留每周历史：先放进自己的私有仓，再删掉 .gitignore 里忽略整个目录的那一行；_real/、_raw/、*.raw.json、*.raw.json.error、**/offsite/raw.json、_runs/、**/_eval/bad/、runs.jsonl、weekly_draft.md 这几行要有，"
+                         "想用 git 留每周历史：先放进自己的私有仓，再删掉 .gitignore 里忽略整个目录的那一行；_real/、_raw/、*.raw.json、*.raw.json.error、**/offsite/raw.json、**/offsite/parts/、_runs/、**/_eval/bad/、runs.jsonl、weekly_draft.md 这几行要有，"
                          "免得真实店铺数据、接口原始返回、日志、运行记录和群草稿一起提交")
     rc, _ = run(["git", "-C", ROOT, "add", "--", *rel], timeout=60)
     if rc:
         res["ok"], res["error"] = False, "git add 失败"
         return res
-    staged = subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotepath=false", "diff", "--cached", "--name-only"], capture_output=True, text=True).stdout.splitlines()
+    staged = subprocess.run(["git", "-C", str(ROOT), "-c", "core.quotepath=false", "diff", "--cached", "--name-only", "--", *rel], capture_output=True, text=True).stdout.splitlines()
     if not staged:
         return no_commit(res, "没有改动")
     sign = os.environ.get("VOC_COMMIT_SIGN") or W["commit_sign"]
     title = f"VOC分析: 每周运转 {STAMP:%Y-%m-%d}——新评论 {REPORT['newReviews']}、打标 {REPORT['tagged']}、入飞书 {REPORT['feishu']} 行" + ("，有失败" if REPORT["problems"] else "") + f" {sign}"
     body = "自动留痕：weekly.py 第 7 步。改动 " + "、".join(staged) + "\n" + "\n".join(f"- {n}：{'完成' if st.get('ok') else '失败'}" for n, st in REPORT["steps"].items())
-    rc, out = run(["git", "-C", ROOT, "commit", "-q", "-m", title, "-m", body], timeout=60)
+    rc, out = run(["git", "-C", ROOT, "commit", "-q", "-m", title, "-m", body, "--", *staged], timeout=60)     # 只提交这次改的；别人先 git add 的还留在暂存区
     if rc:
         res["ok"], res["error"] = False, "git commit 失败（看日志：多半是这台机器的 git 没配 user.name / user.email，或 commit-msg hook 不认这个落款）"
         return res

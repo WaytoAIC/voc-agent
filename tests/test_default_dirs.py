@@ -218,7 +218,9 @@ class DefaultDirTest(unittest.TestCase):
                 imp, ev, pull = (next(skill.parent.rglob(f), None) for f in ("import_reviews.py", "import_events.py", "ss_pull.py"))
                 self.py(imp, reviews, "--asin", MINE, cwd=cwd)
                 r = self.py(ev, returns, "--asin", MINE, cwd=cwd)
-                self.assertTrue(pathlib.Path(re.search(r"下一步：python3 (.+?tag\.py) ", r.stdout).group(1)).exists(), r.stdout)
+                self.assertTrue(pathlib.Path(re.search(r"下一步：python3 '?(.+?tag\.py)'? ", r.stdout).group(1)).exists(), r.stdout)
+                r = self.py(ev, returns, "--asin", MINE, cwd=cwd, VOC_CONFIG=str(skill.parent / "voc.config.json")) if name == "公开写法" else r
+                self.assertEqual("下一步：VOC_CONFIG=" in r.stdout, name == "公开写法", r.stdout)      # 用变量指定过口径的，打印的下一步也带着，照抄就能跑
                 if pull:                                                          # 公开版的在 workbench/，只装技能时没有
                     self.py(pull, MINE, "--merge", "--no-detail", cwd=cwd, VOC_SS_STUB=str(stub))
                 d = json.loads((data / MINE / "data.json").read_text(encoding="utf-8"))
@@ -415,8 +417,8 @@ class KeepStepTest(W.WeeklyTest):
         data = self.tmp / ("品线/测试/数据" if (T.ROOT / "品线").exists() else "现场分析" if T.LOCAL else "voc-reports")
         private = ["_real/B0REAL0001/data.json", "_real/projection.json", f"{OWN}/_raw/reviews-1.raw.json", "_runs/weekly-20260101-0900.log", "_eval/bad/打标-090000-0.txt",
                    "runs.jsonl", "weekly_draft.md", "_events_rows.json", "_events_pull.ndjson", "_actions_pull.ndjson", "导出.manifest.json"]
-        if not T.LOCAL:                                                                   # 只查 skill/ 写法的仓：不带 --merge 拉评论、采 Reddit 时，原始返回直接放在产品目录下
-            private += [f"{OWN}/{f}" for f in ("detail.raw.json", "reviews-1.raw.json", "reviews-1.raw.json.error", "offsite/raw.json")]
+        if not T.LOCAL or (T.ROOT / "品线").exists():                                       # 不带 --merge 拉评论、采 Reddit 时，原始返回直接放在产品目录下
+            private += [f"{OWN}/{f}" for f in ("detail.raw.json", "reviews-1.raw.json", "reviews-1.raw.json.error", "offsite/raw.json", "offsite/parts/part1.json")]
         public = [f"{OWN}/data.json", "timeline.json", "actions_check.md", "_history/周报-2026-01-01.md", "_eval/eval-2026-01-01.json"]
         for f in private + public:
             (data / f).parent.mkdir(parents=True, exist_ok=True)

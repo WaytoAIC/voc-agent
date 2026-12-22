@@ -80,6 +80,8 @@ class WeeklyTest(unittest.TestCase):
 
     def test_keep_step_commits_only_touched_paths(self):
         (self.data / "actions_check.md").write_text("巡检：卡住 1 处\n", encoding="utf-8")
+        (self.tmp / "没写完.md").write_text("半成品\n", encoding="utf-8")
+        T.git(self.tmp, "add", "没写完.md")                                    # 别人先暂存了一个文件，还没提交
         r, rep = self.run_weekly("--no-pull", "--no-tag", "--no-actions", "--no-feishu")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertFalse(rep["dry"])
@@ -95,6 +97,7 @@ class WeeklyTest(unittest.TestCase):
         allowed = {f"{self.data.name}/{OWN}/data.json", f"{self.data.name}/{OWN}/报告.html", f"{self.data.name}/{OWN}/dashboard.json",
                    f"{self.data.name}/timeline.json", f"{self.data.name}/actions_check.md", f"{self.data.name}/_history/周报-{today}.md"}
         self.assertTrue(set(files) <= allowed, files)
+        self.assertEqual(T.git(self.tmp, "-c", "core.quotepath=false", "diff", "--cached", "--name-only").stdout.split(), ["没写完.md"])   # 别人暂存的原样留着
         self.assertIn(f"{self.data.name}/{OWN}/dashboard.json", files)
         self.assertIn(f"{self.data.name}/_history/周报-{today}.md", files)
         body = T.git(self.tmp, "log", "-1", "--format=%b").stdout

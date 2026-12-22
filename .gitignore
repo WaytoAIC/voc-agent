@@ -38,6 +38,7 @@ _raw/
 *.raw.json
 *.raw.json.error
 **/offsite/raw.json
+**/offsite/parts/
 _runs/
 **/_eval/bad/
 runs.jsonl
